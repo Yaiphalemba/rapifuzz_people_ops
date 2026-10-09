@@ -1,0 +1,232 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-05 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "section_103",
+   "fieldtype": "Section Break",
+   "label": "Target"
+  },
+  {
+   "fieldname": "artifact",
+   "fieldtype": "Link",
+   "label": "Artifact",
+   "options": "Security Artifact",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "research_item",
+   "fieldtype": "Link",
+   "label": "Research Item",
+   "options": "Security Research Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "application",
+   "fieldtype": "Data",
+   "label": "Open-source / Deliberately Vulnerable Application",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "repository_url",
+   "fieldtype": "Data",
+   "label": "Repository URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "column_104",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "version_commit",
+   "fieldtype": "Data",
+   "label": "Version / Commit",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "environment",
+   "fieldtype": "Small Text",
+   "label": "Environment",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tester",
+   "fieldtype": "Link",
+   "label": "Tester",
+   "options": "User",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Planned\nCompleted",
+   "default": "Planned",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "section_105",
+   "fieldtype": "Section Break",
+   "label": "Evidence"
+  },
+  {
+   "fieldname": "steps",
+   "fieldtype": "Text Editor",
+   "label": "Steps"
+  },
+  {
+   "fieldname": "request_response_log",
+   "fieldtype": "Code",
+   "label": "Request / Response or Logs"
+  },
+  {
+   "fieldname": "screenshot",
+   "fieldtype": "Attach Image",
+   "label": "Screenshot"
+  },
+  {
+   "fieldname": "evidence_file",
+   "fieldtype": "Attach",
+   "label": "Additional Evidence"
+  },
+  {
+   "fieldname": "column_106",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Select",
+   "label": "Reproduction Result",
+   "options": "\nReproduced\nPartially Reproduced\nNot Reproduced",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "completed_on",
+   "fieldtype": "Datetime",
+   "label": "Completed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "researcher_user",
+   "fieldtype": "Link",
+   "label": "Researcher User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "manager_user",
+   "fieldtype": "Link",
+   "label": "Manager User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  }
+ ],
+ "field_order": [
+  "section_103",
+  "artifact",
+  "research_item",
+  "application",
+  "repository_url",
+  "column_104",
+  "version_commit",
+  "environment",
+  "tester",
+  "status",
+  "section_105",
+  "steps",
+  "request_response_log",
+  "screenshot",
+  "evidence_file",
+  "column_106",
+  "result",
+  "notes",
+  "completed_on",
+  "researcher_user",
+  "manager_user"
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-05 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Security Research",
+ "name": "Real World Validation",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "share": 1
+  },
+  {
+   "role": "People Ops Security Reviewer",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Functional Head",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Peer Reviewer",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "Employee",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "People Ops Manager",
+   "permlevel": 0,
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:RWV-{YY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "application",
+ "search_fields": "artifact,application,version_commit"
+}

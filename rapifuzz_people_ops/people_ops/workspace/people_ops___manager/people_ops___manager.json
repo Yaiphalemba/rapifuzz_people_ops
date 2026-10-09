@@ -1,0 +1,176 @@
+{
+ "charts": [
+  {
+   "chart_name": "Probation Risk Distribution",
+   "label": "Probation Risk Distribution"
+  },
+  {
+   "chart_name": "Probation Decisions",
+   "label": "Probation Decisions"
+  }
+ ],
+ "content": "[{\"id\":\"AIxNKu8iS2\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>My Team</b></span>\",\"col\":12}},{\"id\":\"G8NPRVdD53\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"My Pending Assignment Reviews\",\"col\":4}},{\"id\":\"X83RZJzzzz\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"My Pending Weekly Reviews\",\"col\":4}},{\"id\":\"gEOzdmenCk\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Assessments Awaiting Evaluation\",\"col\":4}},{\"id\":\"hvMdgaKjIg\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Active Probations\",\"col\":4}},{\"id\":\"8xNbe3nNyj\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"At-Risk Probations\",\"col\":4}},{\"id\":\"07ejxZUyaw\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Probation Plans Pending Approval\",\"col\":4}},{\"id\":\"Oq9wMxEhh2\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Probation Risk Distribution\",\"col\":6}},{\"id\":\"r_TM_pE_Pr\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Probation Decisions\",\"col\":6}},{\"id\":\"FDEEtfjgVv\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Shortcuts</b></span>\",\"col\":12}},{\"id\":\"VqE1SkHbn8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Induction Plan\",\"col\":3}},{\"id\":\"8HxjSI6bWH\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Plan\",\"col\":3}},{\"id\":\"tP3fS2qHx6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Assignment Review\",\"col\":3}},{\"id\":\"kwXoIIXGvO\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Review\",\"col\":3}},{\"id\":\"oNZYW2mZp0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Assessment\",\"col\":3}},{\"id\":\"zVZomHFwUb\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Daily Work Report\",\"col\":3}},{\"id\":\"bYrEqmSM9w\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Decision\",\"col\":3}},{\"id\":\"CZ7Uw9xfog\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Reports &amp; Setup</b></span>\",\"col\":12}},{\"id\":\"oEmvnEN5N1\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}}]",
+ "creation": "2026-10-05 09:00:00",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "list",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "People Ops - Manager",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Reviewer Queue",
+   "link_count": 0,
+   "link_to": "Reviewer Queue",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Probation Dashboard",
+   "link_count": 0,
+   "link_to": "Probation Dashboard",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Employee Induction Status",
+   "link_count": 0,
+   "link_to": "Employee Induction Status",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "At-Risk Employees",
+   "link_count": 0,
+   "link_to": "At-Risk Employees",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-10-09 10:11:38.659946",
+ "modified_by": "Administrator",
+ "module": "People Ops",
+ "name": "People Ops - Manager",
+ "number_cards": [
+  {
+   "label": "My Pending Assignment Reviews",
+   "number_card_name": "My Pending Assignment Reviews"
+  },
+  {
+   "label": "Probation Plans Pending Approval",
+   "number_card_name": "Probation Plans Pending Approval"
+  },
+  {
+   "label": "My Pending Weekly Reviews",
+   "number_card_name": "My Pending Weekly Reviews"
+  },
+  {
+   "label": "Assessments Awaiting Evaluation",
+   "number_card_name": "Assessments Awaiting Evaluation"
+  },
+  {
+   "label": "Active Probations",
+   "number_card_name": "Active Probations"
+  },
+  {
+   "label": "At-Risk Probations",
+   "number_card_name": "At-Risk Probations"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "People Ops Manager"
+  },
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "HR Manager"
+  }
+ ],
+ "sequence_id": 39.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Induction Plan",
+   "link_to": "Induction Plan",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Probation Plan",
+   "link_to": "Probation Plan",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Assignment Review",
+   "link_to": "Assignment Review",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Probation Review",
+   "link_to": "Probation Review",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Probation Assessment",
+   "link_to": "Probation Assessment",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Daily Work Report",
+   "link_to": "Daily Work Report",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Probation Decision",
+   "link_to": "Probation Decision",
+   "type": "DocType"
+  }
+ ],
+ "title": "People Ops - Manager"
+}

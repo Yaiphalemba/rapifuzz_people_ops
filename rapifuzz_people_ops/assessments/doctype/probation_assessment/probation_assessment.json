@@ -1,0 +1,391 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-05 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "section_78",
+   "fieldtype": "Section Break",
+   "label": "Assessment"
+  },
+  {
+   "fieldname": "probation_plan",
+   "fieldtype": "Link",
+   "label": "Probation Plan",
+   "options": "Probation Plan",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "assessment_title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "assessment_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "\nWritten\nPractical\nPresentation\nViva\nFinal Build",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "evaluation_group",
+   "fieldtype": "Data",
+   "label": "Evaluation Group",
+   "in_standard_filter": 1,
+   "description": "e.g. 'Common 3-Day Evaluation', 'Developer Final Assessment'."
+  },
+  {
+   "fieldname": "column_79",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "day_number",
+   "fieldtype": "Int",
+   "label": "Day #",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "scheduled_date",
+   "fieldtype": "Date",
+   "label": "Scheduled Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due Date"
+  },
+  {
+   "fieldname": "is_mandatory",
+   "fieldtype": "Check",
+   "label": "Mandatory",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "weight",
+   "fieldtype": "Float",
+   "label": "Weight",
+   "default": "1"
+  },
+  {
+   "fieldname": "evaluator",
+   "fieldtype": "Link",
+   "label": "Evaluator",
+   "options": "User",
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "rubric",
+   "fieldtype": "Link",
+   "label": "Rubric",
+   "options": "Evaluation Rubric"
+  },
+  {
+   "fieldname": "section_80",
+   "fieldtype": "Section Break",
+   "label": "Employee"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "employee_user",
+   "fieldtype": "Link",
+   "label": "Employee User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "manager_user",
+   "fieldtype": "Link",
+   "label": "Manager User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "functional_head_user",
+   "fieldtype": "Link",
+   "label": "Functional Head User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "section_81",
+   "fieldtype": "Section Break",
+   "label": "Instructions"
+  },
+  {
+   "fieldname": "instructions",
+   "fieldtype": "Text Editor",
+   "label": "Instructions & Required Deliverables"
+  },
+  {
+   "fieldname": "section_82",
+   "fieldtype": "Section Break",
+   "label": "Candidate Submission"
+  },
+  {
+   "fieldname": "response",
+   "fieldtype": "Text Editor",
+   "label": "Response / Summary"
+  },
+  {
+   "fieldname": "repository_url",
+   "fieldtype": "Data",
+   "label": "Repository URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "branch_or_commit",
+   "fieldtype": "Data",
+   "label": "Branch / Commit"
+  },
+  {
+   "fieldname": "jira_references",
+   "fieldtype": "Small Text",
+   "label": "JIRA Issue References"
+  },
+  {
+   "fieldname": "submitted_on",
+   "fieldtype": "Datetime",
+   "label": "Submitted On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_83",
+   "fieldtype": "Section Break",
+   "label": "Evaluation"
+  },
+  {
+   "fieldname": "scores",
+   "fieldtype": "Table",
+   "label": "Criteria Scores",
+   "options": "Probation Assessment Criterion"
+  },
+  {
+   "fieldname": "score",
+   "fieldtype": "Percent",
+   "label": "Weighted Score",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_84",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Select",
+   "label": "Result",
+   "options": "Pending\nPass\nFail",
+   "default": "Pending",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "evaluated_on",
+   "fieldtype": "Datetime",
+   "label": "Evaluated On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "evaluator_comments",
+   "fieldtype": "Text Editor",
+   "label": "Evaluator Comments"
+  },
+  {
+   "fieldname": "section_85",
+   "fieldtype": "Section Break",
+   "label": "Defect / Change Challenges"
+  },
+  {
+   "fieldname": "challenges",
+   "fieldtype": "Table",
+   "label": "Challenges",
+   "options": "Assessment Challenge"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Scheduled\nIn Progress\nSubmitted\nUnder Evaluation\nChallenge Raised\nEvaluated",
+   "default": "Scheduled",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  }
+ ],
+ "field_order": [
+  "section_78",
+  "probation_plan",
+  "assessment_title",
+  "assessment_type",
+  "evaluation_group",
+  "column_79",
+  "day_number",
+  "scheduled_date",
+  "due_date",
+  "is_mandatory",
+  "weight",
+  "evaluator",
+  "rubric",
+  "section_80",
+  "employee",
+  "employee_name",
+  "employee_user",
+  "manager_user",
+  "functional_head_user",
+  "section_81",
+  "instructions",
+  "section_82",
+  "response",
+  "repository_url",
+  "branch_or_commit",
+  "jira_references",
+  "submitted_on",
+  "section_83",
+  "scores",
+  "score",
+  "column_84",
+  "result",
+  "evaluated_on",
+  "evaluator_comments",
+  "section_85",
+  "challenges",
+  "status"
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-05 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Assessments",
+ "name": "Probation Assessment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "share": 1
+  },
+  {
+   "role": "Employee",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "print": 1
+  },
+  {
+   "role": "People Ops Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Functional Head",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Peer Reviewer",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops QA Reviewer",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Security Reviewer",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "HR Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "HR User",
+   "permlevel": 0,
+   "read": 1
+  },
+  {
+   "role": "People Ops Leadership",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:ASM-{YY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "assessment_title",
+ "search_fields": "employee_name,assessment_title,evaluation_group"
+}

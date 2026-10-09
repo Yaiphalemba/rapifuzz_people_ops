@@ -1,0 +1,264 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-05 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "section_95",
+   "fieldtype": "Section Break",
+   "label": "Artifact"
+  },
+  {
+   "fieldname": "research_item",
+   "fieldtype": "Link",
+   "label": "Research Item",
+   "options": "Security Research Item",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "artifact_type",
+   "fieldtype": "Select",
+   "label": "Artifact Type",
+   "options": "Test Case\nDetection Rule\nLab\nPayload\nCrisis Scenario",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_96",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Int",
+   "label": "Version",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "author",
+   "fieldtype": "Link",
+   "label": "Author",
+   "options": "User",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSelf-Tested\nPeer Approved\nPeer Rejected\nValidated",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "section_97",
+   "fieldtype": "Section Break",
+   "label": "Required Documentation"
+  },
+  {
+   "fieldname": "problem_statement",
+   "fieldtype": "Text Editor",
+   "label": "Problem Identified"
+  },
+  {
+   "fieldname": "content",
+   "fieldtype": "Code",
+   "label": "Payload / Rule / Lab Content"
+  },
+  {
+   "fieldname": "classification",
+   "fieldtype": "Data",
+   "label": "Classification (CWE / OWASP / ATT&CK)"
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "label": "Severity",
+   "options": "\nLow\nMedium\nHigh\nCritical"
+  },
+  {
+   "fieldname": "column_98",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "remediation",
+   "fieldtype": "Text Editor",
+   "label": "Remediation"
+  },
+  {
+   "fieldname": "false_positive_conditions",
+   "fieldtype": "Text Editor",
+   "label": "False-positive Conditions"
+  },
+  {
+   "fieldname": "section_99",
+   "fieldtype": "Section Break",
+   "label": "Self Reproduction"
+  },
+  {
+   "fieldname": "self_reproduced",
+   "fieldtype": "Check",
+   "label": "Self-reproduced"
+  },
+  {
+   "fieldname": "self_repro_steps",
+   "fieldtype": "Text Editor",
+   "label": "Reproduction Steps"
+  },
+  {
+   "fieldname": "self_repro_evidence",
+   "fieldtype": "Attach",
+   "label": "Evidence"
+  },
+  {
+   "fieldname": "peer_validation_count",
+   "fieldtype": "Int",
+   "label": "Peer Validations",
+   "read_only": 1
+  },
+  {
+   "fieldname": "real_world_count",
+   "fieldtype": "Int",
+   "label": "Real-world Validations",
+   "read_only": 1
+  },
+  {
+   "fieldname": "researcher_user",
+   "fieldtype": "Link",
+   "label": "Researcher User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "manager_user",
+   "fieldtype": "Link",
+   "label": "Manager User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  }
+ ],
+ "field_order": [
+  "section_95",
+  "research_item",
+  "title",
+  "artifact_type",
+  "column_96",
+  "version",
+  "author",
+  "status",
+  "section_97",
+  "problem_statement",
+  "content",
+  "classification",
+  "severity",
+  "column_98",
+  "remediation",
+  "false_positive_conditions",
+  "section_99",
+  "self_reproduced",
+  "self_repro_steps",
+  "self_repro_evidence",
+  "peer_validation_count",
+  "real_world_count",
+  "researcher_user",
+  "manager_user"
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [
+  {
+   "link_doctype": "Peer Validation",
+   "link_fieldname": "artifact",
+   "group": "Validation"
+  },
+  {
+   "link_doctype": "Real World Validation",
+   "link_fieldname": "artifact",
+   "group": "Validation"
+  }
+ ],
+ "modified": "2026-10-05 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Security Research",
+ "name": "Security Artifact",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "share": 1
+  },
+  {
+   "role": "People Ops Security Reviewer",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "People Ops Functional Head",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Peer Reviewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Employee",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "People Ops Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:SAR-{YY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "title",
+ "search_fields": "research_item,artifact_type,classification"
+}

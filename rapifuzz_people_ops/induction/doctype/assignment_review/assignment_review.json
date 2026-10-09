@@ -1,0 +1,311 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-05 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "section_42",
+   "fieldtype": "Section Break",
+   "label": "Review Of"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Select",
+   "label": "Reviewing",
+   "options": "Assignment Submission",
+   "default": "Assignment Submission",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Submission",
+   "options": "reference_doctype",
+   "reqd": 1,
+   "in_list_view": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "induction_plan",
+   "fieldtype": "Link",
+   "label": "Induction Plan",
+   "options": "Induction Plan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plan_item",
+   "fieldtype": "Data",
+   "label": "Plan Item Row",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "day_number",
+   "fieldtype": "Int",
+   "label": "Day",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_43",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "review_type",
+   "fieldtype": "Select",
+   "label": "Review Type",
+   "options": "Manager Review\nPeer Review\nFunctional Head Review\nQA Review\nSecurity Review\nHR Review",
+   "default": "Manager Review",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reviewer",
+   "fieldtype": "Link",
+   "label": "Reviewer",
+   "options": "User",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "review_status",
+   "fieldtype": "Select",
+   "label": "Review Status",
+   "options": "Draft\nCompleted\nCancelled",
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "section_44",
+   "fieldtype": "Section Break",
+   "label": "Employee"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "employee_user",
+   "fieldtype": "Link",
+   "label": "Employee User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "manager_user",
+   "fieldtype": "Link",
+   "label": "Manager User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "functional_head_user",
+   "fieldtype": "Link",
+   "label": "Functional Head User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "section_45",
+   "fieldtype": "Section Break",
+   "label": "Scoring"
+  },
+  {
+   "fieldname": "rubric",
+   "fieldtype": "Link",
+   "label": "Rubric",
+   "options": "Evaluation Rubric"
+  },
+  {
+   "fieldname": "scores",
+   "fieldtype": "Table",
+   "label": "Criteria Scores",
+   "options": "Review Score Row"
+  },
+  {
+   "fieldname": "score",
+   "fieldtype": "Percent",
+   "label": "Weighted Score",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_46",
+   "fieldtype": "Section Break",
+   "label": "Decision"
+  },
+  {
+   "fieldname": "decision",
+   "fieldtype": "Select",
+   "label": "Decision",
+   "options": "\nApprove\nRequest Rework",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "comments",
+   "fieldtype": "Text Editor",
+   "label": "Comments"
+  },
+  {
+   "fieldname": "rework_reason",
+   "fieldtype": "Small Text",
+   "label": "Rework Reason",
+   "mandatory_depends_on": "eval:doc.decision=='Request Rework'"
+  },
+  {
+   "fieldname": "revised_due_date",
+   "fieldtype": "Date",
+   "label": "Revised Due Date",
+   "mandatory_depends_on": "eval:doc.decision=='Request Rework'"
+  },
+  {
+   "fieldname": "reviewed_on",
+   "fieldtype": "Datetime",
+   "label": "Reviewed On",
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "section_42",
+  "reference_doctype",
+  "reference_name",
+  "induction_plan",
+  "plan_item",
+  "day_number",
+  "column_43",
+  "review_type",
+  "reviewer",
+  "review_status",
+  "section_44",
+  "employee",
+  "employee_name",
+  "employee_user",
+  "manager_user",
+  "functional_head_user",
+  "section_45",
+  "rubric",
+  "scores",
+  "score",
+  "section_46",
+  "decision",
+  "comments",
+  "rework_reason",
+  "revised_due_date",
+  "reviewed_on"
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-05 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Induction",
+ "name": "Assignment Review",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "share": 1
+  },
+  {
+   "role": "People Ops Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Functional Head",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Peer Reviewer",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops QA Reviewer",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Security Reviewer",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "HR Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "HR User",
+   "permlevel": 0,
+   "read": 1
+  },
+  {
+   "role": "People Ops Leadership",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:REV-{YY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "employee_name",
+ "search_fields": "employee_name,reference_name,reviewer"
+}

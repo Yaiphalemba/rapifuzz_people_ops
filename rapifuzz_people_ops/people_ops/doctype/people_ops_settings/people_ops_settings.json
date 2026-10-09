@@ -1,0 +1,303 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-05 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Working Calendar"
+  },
+  {
+   "fieldname": "default_holiday_list",
+   "fieldtype": "Link",
+   "label": "Default Holiday List",
+   "options": "Holiday List",
+   "description": "Used when neither the Employee nor the Company has a Holiday List."
+  },
+  {
+   "fieldname": "fallback_weekly_off_days",
+   "fieldtype": "Data",
+   "label": "Fallback Weekly Off Days",
+   "default": "Saturday,Sunday",
+   "description": "Comma separated. Applied only on dates the Holiday List does not cover, or when no list exists."
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Plan Generation"
+  },
+  {
+   "fieldname": "auto_create_induction_on_employee_insert",
+   "fieldtype": "Check",
+   "label": "Auto-create Induction Plan (Draft) when an Employee with a Function is created",
+   "default": "0"
+  },
+  {
+   "fieldname": "auto_create_probation_plan",
+   "fieldtype": "Check",
+   "label": "Auto-create Probation Plan when Induction completes",
+   "default": "1"
+  },
+  {
+   "fieldname": "auto_create_final_records",
+   "fieldtype": "Check",
+   "label": "Auto-create draft Certification & Decision when mandatory assessments are evaluated",
+   "default": "1"
+  },
+  {
+   "fieldname": "section_3",
+   "fieldtype": "Section Break",
+   "label": "Owners & Policy"
+  },
+  {
+   "fieldname": "hr_owner",
+   "fieldtype": "Link",
+   "label": "Default HR Owner",
+   "options": "User",
+   "description": "Fallback HR contact for notifications and escalations.",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "qa_lead",
+   "fieldtype": "Link",
+   "label": "QA Lead",
+   "options": "User",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "security_lead",
+   "fieldtype": "Link",
+   "label": "Security Lead",
+   "options": "User",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "column_4",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "leadership_can_read_restricted_evidence",
+   "fieldtype": "Check",
+   "label": "Leadership can read restricted evidence",
+   "default": "0",
+   "description": "Policy switch. Restricted security evidence is otherwise limited to owner, assigned reviewers, Security Reviewers and System Managers."
+  },
+  {
+   "fieldname": "block_obvious_secrets",
+   "fieldtype": "Check",
+   "label": "Block obvious secrets in submissions",
+   "default": "1",
+   "description": "Rejects private keys, cloud access keys and tokens pasted into assignments."
+  },
+  {
+   "fieldname": "section_5",
+   "fieldtype": "Section Break",
+   "label": "Scoring"
+  },
+  {
+   "fieldname": "weight_induction",
+   "fieldtype": "Float",
+   "label": "Final Score Weight: Induction %",
+   "default": "10",
+   "precision": "2"
+  },
+  {
+   "fieldname": "weight_reviews",
+   "fieldtype": "Float",
+   "label": "Final Score Weight: Probation Reviews %",
+   "default": "30",
+   "precision": "2"
+  },
+  {
+   "fieldname": "weight_assessments",
+   "fieldtype": "Float",
+   "label": "Final Score Weight: Assessments %",
+   "default": "60",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_6",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "assignment_pass_percent",
+   "fieldtype": "Float",
+   "label": "Assignment Pass Mark %",
+   "default": "60",
+   "precision": "2"
+  },
+  {
+   "fieldname": "assessment_pass_percent",
+   "fieldtype": "Float",
+   "label": "Assessment Pass Mark %",
+   "default": "60",
+   "precision": "2"
+  },
+  {
+   "fieldname": "at_risk_below_percent",
+   "fieldtype": "Float",
+   "label": "Flag At-Risk Below %",
+   "default": "60",
+   "precision": "2"
+  },
+  {
+   "fieldname": "default_rubric",
+   "fieldtype": "Link",
+   "label": "Default Rubric",
+   "options": "Evaluation Rubric"
+  },
+  {
+   "fieldname": "default_assessment_template",
+   "fieldtype": "Link",
+   "label": "Default Assessment Template",
+   "options": "Role Plan Template",
+   "description": "Used when a Probation template has no assessment template (e.g. the Common 3-Day Evaluation)."
+  },
+  {
+   "fieldname": "section_7",
+   "fieldtype": "Section Break",
+   "label": "Score Bands (configurable thresholds)"
+  },
+  {
+   "fieldname": "score_bands",
+   "fieldtype": "Table",
+   "label": "Score Bands",
+   "options": "People Ops Score Band"
+  },
+  {
+   "fieldname": "section_8",
+   "fieldtype": "Section Break",
+   "label": "Notifications & Escalations"
+  },
+  {
+   "fieldname": "enable_notifications",
+   "fieldtype": "Check",
+   "label": "Enable Notifications",
+   "default": "1"
+  },
+  {
+   "fieldname": "send_emails",
+   "fieldtype": "Check",
+   "label": "Also send e-mails",
+   "default": "1"
+  },
+  {
+   "fieldname": "reminder_days_before_due",
+   "fieldtype": "Int",
+   "label": "Reminder: working days before due",
+   "default": "1"
+  },
+  {
+   "fieldname": "escalation_after_days",
+   "fieldtype": "Int",
+   "label": "Escalate overdue items after (days)",
+   "default": "2"
+  },
+  {
+   "fieldname": "column_9",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "weekly_review_day",
+   "fieldtype": "Select",
+   "label": "Weekly Review Day",
+   "options": "Monday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday",
+   "default": "Friday"
+  },
+  {
+   "fieldname": "final_assessment_alert_days",
+   "fieldtype": "Int",
+   "label": "Alert before final assessment (working days)",
+   "default": "5"
+  },
+  {
+   "fieldname": "pending_approval_alert_days",
+   "fieldtype": "Int",
+   "label": "Alert on pending approvals after (days)",
+   "default": "2"
+  },
+  {
+   "fieldname": "escalation_user",
+   "fieldtype": "Link",
+   "label": "Escalation Fallback User",
+   "options": "User",
+   "ignore_user_permissions": 1
+  }
+ ],
+ "field_order": [
+  "section_1",
+  "default_holiday_list",
+  "fallback_weekly_off_days",
+  "section_2",
+  "auto_create_induction_on_employee_insert",
+  "auto_create_probation_plan",
+  "auto_create_final_records",
+  "section_3",
+  "hr_owner",
+  "qa_lead",
+  "security_lead",
+  "column_4",
+  "leadership_can_read_restricted_evidence",
+  "block_obvious_secrets",
+  "section_5",
+  "weight_induction",
+  "weight_reviews",
+  "weight_assessments",
+  "column_6",
+  "assignment_pass_percent",
+  "assessment_pass_percent",
+  "at_risk_below_percent",
+  "default_rubric",
+  "default_assessment_template",
+  "section_7",
+  "score_bands",
+  "section_8",
+  "enable_notifications",
+  "send_emails",
+  "reminder_days_before_due",
+  "escalation_after_days",
+  "column_9",
+  "weekly_review_day",
+  "final_assessment_alert_days",
+  "pending_approval_alert_days",
+  "escalation_user"
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-05 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "People Ops",
+ "name": "People Ops Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "export": 1
+  },
+  {
+   "role": "HR Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "People Ops Leadership",
+   "permlevel": 0,
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "issingle": 1
+}

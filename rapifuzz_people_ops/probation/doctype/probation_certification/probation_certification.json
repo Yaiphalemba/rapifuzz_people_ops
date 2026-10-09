@@ -1,0 +1,250 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-05 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "section_69",
+   "fieldtype": "Section Break",
+   "label": "Certification"
+  },
+  {
+   "fieldname": "probation_plan",
+   "fieldtype": "Link",
+   "label": "Probation Plan",
+   "options": "Probation Plan",
+   "reqd": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "function",
+   "fieldtype": "Link",
+   "label": "Function",
+   "options": "Role Function",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "in_standard_filter": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "column_70",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "final_score",
+   "fieldtype": "Percent",
+   "label": "Final Score",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "outcome_band",
+   "fieldtype": "Data",
+   "label": "Outcome Band",
+   "read_only": 1
+  },
+  {
+   "fieldname": "certification_level",
+   "fieldtype": "Select",
+   "label": "Certification Level",
+   "options": "\nLevel 1 - Induction Complete\nLevel 2 - Functionally Competent\nLevel 3 - Independent Contributor\nLevel 4 - Advanced Contributor",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "certification_date",
+   "fieldtype": "Date",
+   "label": "Certification Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "employee_user",
+   "fieldtype": "Link",
+   "label": "Employee User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "manager_user",
+   "fieldtype": "Link",
+   "label": "Manager User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "functional_head_user",
+   "fieldtype": "Link",
+   "label": "Functional Head User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "section_71",
+   "fieldtype": "Section Break",
+   "label": "Conditions"
+  },
+  {
+   "fieldname": "conditions",
+   "fieldtype": "Small Text",
+   "label": "Conditions / Supervision Notes"
+  },
+  {
+   "fieldname": "section_72",
+   "fieldtype": "Section Break",
+   "label": "Score Snapshot",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "score_snapshot",
+   "fieldtype": "Code",
+   "label": "Score Snapshot (JSON)",
+   "options": "JSON",
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "section_69",
+  "probation_plan",
+  "employee",
+  "employee_name",
+  "function",
+  "department",
+  "column_70",
+  "final_score",
+  "outcome_band",
+  "certification_level",
+  "certification_date",
+  "approved_by",
+  "employee_user",
+  "manager_user",
+  "functional_head_user",
+  "section_71",
+  "conditions",
+  "section_72",
+  "score_snapshot"
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-05 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Probation",
+ "name": "Probation Certification",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "share": 1,
+   "email": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "HR Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "submit": 1
+  },
+  {
+   "role": "People Ops Functional Head",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Leadership",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "submit": 1
+  },
+  {
+   "role": "Employee",
+   "permlevel": 0,
+   "read": 1,
+   "print": 1
+  },
+  {
+   "role": "HR User",
+   "permlevel": 0,
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:CERT-{YY}-{#####}",
+ "naming_rule": "Expression",
+ "is_submittable": 1,
+ "title_field": "employee_name",
+ "search_fields": "employee_name,certification_level"
+}

@@ -1,0 +1,133 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-05 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "sequence",
+   "fieldtype": "Int",
+   "label": "Seq",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "day_from",
+   "fieldtype": "Int",
+   "label": "Day From",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "day_to",
+   "fieldtype": "Int",
+   "label": "Day To",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Leave blank for a single day."
+  },
+  {
+   "fieldname": "phase",
+   "fieldtype": "Data",
+   "label": "Phase / Period"
+  },
+  {
+   "fieldname": "task",
+   "fieldtype": "Data",
+   "label": "Task",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "objective",
+   "fieldtype": "Small Text",
+   "label": "Objective / Topics"
+  },
+  {
+   "fieldname": "assignment",
+   "fieldtype": "Small Text",
+   "label": "Assignment"
+  },
+  {
+   "fieldname": "assignment_type",
+   "fieldtype": "Select",
+   "label": "Assignment Type",
+   "options": "Study & Write-up\nDocument\nPresentation\nPractical Exercise\nCoding\nTest Artefacts\nResearch\nRole Play\nAssessment\nOther"
+  },
+  {
+   "fieldname": "deliverable",
+   "fieldtype": "Small Text",
+   "label": "Key Deliverable"
+  },
+  {
+   "fieldname": "assessment_type",
+   "fieldtype": "Select",
+   "label": "Assessment Type",
+   "options": "\nWritten\nPractical\nPresentation\nViva\nFinal Build",
+   "description": "Assessment templates only."
+  },
+  {
+   "fieldname": "weight",
+   "fieldtype": "Float",
+   "label": "Weight",
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "is_mandatory",
+   "fieldtype": "Check",
+   "label": "Mandatory",
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "reviewer_role",
+   "fieldtype": "Select",
+   "label": "Reviewer Role",
+   "options": "Manager\nFunctional Head\nPeer Reviewer\nQA Reviewer\nSecurity Reviewer\nHR",
+   "default": "Manager"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Low\nMedium\nHigh",
+   "default": "Medium"
+  }
+ ],
+ "field_order": [
+  "sequence",
+  "day_from",
+  "day_to",
+  "phase",
+  "task",
+  "objective",
+  "assignment",
+  "assignment_type",
+  "deliverable",
+  "assessment_type",
+  "weight",
+  "is_mandatory",
+  "reviewer_role",
+  "priority"
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-05 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "People Ops",
+ "name": "Role Plan Item Template",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "editable_grid": 1,
+ "istable": 1
+}

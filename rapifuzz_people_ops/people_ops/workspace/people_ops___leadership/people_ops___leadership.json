@@ -1,0 +1,172 @@
+{
+ "charts": [
+  {
+   "chart_name": "Probation Plans by Status",
+   "label": "Probation Plans by Status"
+  },
+  {
+   "chart_name": "Certification Levels",
+   "label": "Certification Levels"
+  },
+  {
+   "chart_name": "Assessment Results",
+   "label": "Assessment Results"
+  },
+  {
+   "chart_name": "Probation Decisions",
+   "label": "Probation Decisions"
+  }
+ ],
+ "content": "[{\"id\": \"avyfErGPmp\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Readiness & Outcomes</b></span>\", \"col\": 12}}, {\"id\": \"GXafq0fjzL\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Induction Completion %\", \"col\": 3}}, {\"id\": \"czbttOofL9\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Avg Days to Induction Completion\", \"col\": 3}}, {\"id\": \"H2WjQ5TY4M\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Task %\", \"col\": 3}}, {\"id\": \"yWuUFjsUNP\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Avg Weekly Probation Score\", \"col\": 3}}, {\"id\": \"jc01T5GOBU\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Final Assessment Pass Rate\", \"col\": 3}}, {\"id\": \"SZGi6HWGK1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Security Validation Success Rate\", \"col\": 3}}, {\"id\": \"0Zb0RLZ5TR\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Final Decisions Pending\", \"col\": 3}}, {\"id\": \"9SPofbciOx\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Certified Employees\", \"col\": 3}}, {\"id\": \"9gy1CJdObO\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Probation Plans by Status\", \"col\": 6}}, {\"id\": \"IRpFqaDZeV\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Certification Levels\", \"col\": 6}}, {\"id\": \"7G5IfQHeVV\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Assessment Results\", \"col\": 6}}, {\"id\": \"EqZe2qpUWn\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Probation Decisions\", \"col\": 6}}, {\"id\": \"oVPDF2yeE6\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"RsXcNOPmeM\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Probation Plan\", \"col\": 3}}, {\"id\": \"jvqPVStNKi\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Probation Decision\", \"col\": 3}}, {\"id\": \"aEdFrRgSnR\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Probation Certification\", \"col\": 3}}, {\"id\": \"FsTHsDDDXh\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports & Setup</b></span>\", \"col\": 12}}, {\"id\": \"5Jmtf7EbsD\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
+ "creation": "2026-10-05 09:00:00",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "chart-bar",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "People Ops - Leadership",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 5,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Probation Dashboard",
+   "link_count": 0,
+   "link_to": "Probation Dashboard",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "At-Risk Employees",
+   "link_count": 0,
+   "link_to": "At-Risk Employees",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Certification Register",
+   "link_count": 0,
+   "link_to": "Certification Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Employee Induction Status",
+   "link_count": 0,
+   "link_to": "Employee Induction Status",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Security Research Pipeline",
+   "link_count": 0,
+   "link_to": "Security Research Pipeline",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-10-09 10:01:08.725789",
+ "modified_by": "Administrator",
+ "module": "People Ops",
+ "name": "People Ops - Leadership",
+ "number_cards": [
+  {
+   "label": "Induction Completion %",
+   "number_card_name": "Induction Completion %"
+  },
+  {
+   "label": "Avg Days to Induction Completion",
+   "number_card_name": "Avg Days to Induction Completion"
+  },
+  {
+   "label": "Overdue Task %",
+   "number_card_name": "Overdue Task %"
+  },
+  {
+   "label": "Avg Weekly Probation Score",
+   "number_card_name": "Avg Weekly Probation Score"
+  },
+  {
+   "label": "Final Assessment Pass Rate",
+   "number_card_name": "Final Assessment Pass Rate"
+  },
+  {
+   "label": "Security Validation Success Rate",
+   "number_card_name": "Security Validation Success Rate"
+  },
+  {
+   "label": "Final Decisions Pending",
+   "number_card_name": "Final Decisions Pending"
+  },
+  {
+   "label": "Certified Employees",
+   "number_card_name": "Certified Employees"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "People Ops - My Journey",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "People Ops Leadership"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 42.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Probation Plan",
+   "link_to": "Probation Plan",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Probation Decision",
+   "link_to": "Probation Decision",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Probation Certification",
+   "link_to": "Probation Certification",
+   "type": "DocType"
+  }
+ ],
+ "title": "People Ops - Leadership"
+}

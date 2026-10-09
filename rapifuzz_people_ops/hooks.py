@@ -1,249 +1,35 @@
 app_name = "rapifuzz_people_ops"
-app_title = "Rapifuzz People Ops"
-app_publisher = "Rapifuzz"
-app_description = "hrough induction, probation and final certification."
+app_title = "RAPIFUZZ People Ops"
+app_publisher = "RAPIFUZZ"
+app_description = "Employee Induction & Probation Management for ERPNext / Frappe"
 app_email = "mangshatabams@rapifuzz.com"
-app_license = "mit"
+app_license = "MIT"
+required_apps = ["erpnext"]
 
-# Apps
-# ------------------
+before_install = "rapifuzz_people_ops.setup.install.before_install"
+after_install = "rapifuzz_people_ops.setup.install.after_install"
+before_uninstall = "rapifuzz_people_ops.setup.install.before_uninstall"
+before_migrate = "rapifuzz_people_ops.setup.install.before_migrate"
+after_migrate = "rapifuzz_people_ops.setup.install.after_migrate"
 
-# required_apps = []
+doctype_js = {"Employee": "public/js/employee.js"}
+override_doctype_dashboards = {"Employee": "rapifuzz_people_ops.setup.dashboards.employee_dashboard"}
 
-# Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "rapifuzz_people_ops",
-# 		"logo": "/assets/rapifuzz_people_ops/logo.png",
-# 		"title": "Rapifuzz People Ops",
-# 		"route": "/rapifuzz_people_ops",
-# 		"has_permission": "rapifuzz_people_ops.api.permission.has_app_permission"
-# 	}
-# ]
+doc_events = {
+	"Employee": {"after_insert": "rapifuzz_people_ops.setup.install.on_employee_insert"},
+}
 
-# Includes in <head>
-# ------------------
+scheduler_events = {
+	"daily": ["rapifuzz_people_ops.notifications.enqueue_daily"],
+	"weekly": ["rapifuzz_people_ops.notifications.enqueue_weekly"],
+}
 
-# include js, css files in header of desk.html
-# app_include_css = "/assets/rapifuzz_people_ops/css/rapifuzz_people_ops.css"
-# app_include_js = "/assets/rapifuzz_people_ops/js/rapifuzz_people_ops.js"
+_row_level = [
+	"Induction Plan", "Probation Plan", "Probation Certification", "Probation Decision", "Daily Work Report",
+	"Assignment Submission", "Assignment Review", "Probation Review", "Probation Assessment", "Evidence Register",
+	"Security Research Item", "Security Artifact", "Peer Validation", "Real World Validation",
+]
+permission_query_conditions = {dt: "rapifuzz_people_ops.utils.permissions.query_conditions" for dt in _row_level}
+has_permission = {dt: "rapifuzz_people_ops.utils.permissions.has_permission" for dt in _row_level}
 
-# include js, css files in header of web template
-# web_include_css = "/assets/rapifuzz_people_ops/css/rapifuzz_people_ops.css"
-# web_include_js = "/assets/rapifuzz_people_ops/js/rapifuzz_people_ops.js"
-
-# include custom scss in every website theme (without file extension ".scss")
-# website_theme_scss = "rapifuzz_people_ops/public/scss/website"
-
-# include js, css files in header of web form
-# webform_include_js = {"doctype": "public/js/doctype.js"}
-# webform_include_css = {"doctype": "public/css/doctype.css"}
-
-# include js in page
-# page_js = {"page" : "public/js/file.js"}
-
-# include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
-# doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
-# doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
-# doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
-
-# Svg Icons
-# ------------------
-# include app icons in desk
-# app_include_icons = "rapifuzz_people_ops/public/icons.svg"
-
-# Home Pages
-# ----------
-
-# application home page (will override Website Settings)
-# home_page = "login"
-
-# website user home page (by Role)
-# role_home_page = {
-# 	"Role": "home_page"
-# }
-
-# Generators
-# ----------
-
-# automatically create page for each record of this doctype
-# website_generators = ["Web Page"]
-
-# Jinja
-# ----------
-
-# add methods and filters to jinja environment
-# jinja = {
-# 	"methods": "rapifuzz_people_ops.utils.jinja_methods",
-# 	"filters": "rapifuzz_people_ops.utils.jinja_filters"
-# }
-
-# Installation
-# ------------
-
-# before_install = "rapifuzz_people_ops.install.before_install"
-# after_install = "rapifuzz_people_ops.install.after_install"
-
-# Uninstallation
-# ------------
-
-# before_uninstall = "rapifuzz_people_ops.uninstall.before_uninstall"
-# after_uninstall = "rapifuzz_people_ops.uninstall.after_uninstall"
-
-# Integration Setup
-# ------------------
-# To set up dependencies/integrations with other apps
-# Name of the app being installed is passed as an argument
-
-# before_app_install = "rapifuzz_people_ops.utils.before_app_install"
-# after_app_install = "rapifuzz_people_ops.utils.after_app_install"
-
-# Integration Cleanup
-# -------------------
-# To clean up dependencies/integrations with other apps
-# Name of the app being uninstalled is passed as an argument
-
-# before_app_uninstall = "rapifuzz_people_ops.utils.before_app_uninstall"
-# after_app_uninstall = "rapifuzz_people_ops.utils.after_app_uninstall"
-
-# Desk Notifications
-# ------------------
-# See frappe.core.notifications.get_notification_config
-
-# notification_config = "rapifuzz_people_ops.notifications.get_notification_config"
-
-# Permissions
-# -----------
-# Permissions evaluated in scripted ways
-
-# permission_query_conditions = {
-# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
-#
-# has_permission = {
-# 	"Event": "frappe.desk.doctype.event.event.has_permission",
-# }
-
-# DocType Class
-# ---------------
-# Override standard doctype classes
-
-# override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
-# }
-
-# Document Events
-# ---------------
-# Hook on document methods and events
-
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
-
-# Scheduled Tasks
-# ---------------
-
-# scheduler_events = {
-# 	"all": [
-# 		"rapifuzz_people_ops.tasks.all"
-# 	],
-# 	"daily": [
-# 		"rapifuzz_people_ops.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"rapifuzz_people_ops.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"rapifuzz_people_ops.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"rapifuzz_people_ops.tasks.monthly"
-# 	],
-# }
-
-# Testing
-# -------
-
-# before_tests = "rapifuzz_people_ops.install.before_tests"
-
-# Overriding Methods
-# ------------------------------
-#
-# override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "rapifuzz_people_ops.event.get_events"
-# }
-#
-# each overriding function accepts a `data` argument;
-# generated from the base implementation of the doctype dashboard,
-# along with any modifications made in other Frappe apps
-# override_doctype_dashboards = {
-# 	"Task": "rapifuzz_people_ops.task.get_dashboard_data"
-# }
-
-# exempt linked doctypes from being automatically cancelled
-#
-# auto_cancel_exempted_doctypes = ["Auto Repeat"]
-
-# Ignore links to specified DocTypes when deleting documents
-# -----------------------------------------------------------
-
-# ignore_links_on_delete = ["Communication", "ToDo"]
-
-# Request Events
-# ----------------
-# before_request = ["rapifuzz_people_ops.utils.before_request"]
-# after_request = ["rapifuzz_people_ops.utils.after_request"]
-
-# Job Events
-# ----------
-# before_job = ["rapifuzz_people_ops.utils.before_job"]
-# after_job = ["rapifuzz_people_ops.utils.after_job"]
-
-# User Data Protection
-# --------------------
-
-# user_data_fields = [
-# 	{
-# 		"doctype": "{doctype_1}",
-# 		"filter_by": "{filter_by}",
-# 		"redact_fields": ["{field_1}", "{field_2}"],
-# 		"partial": 1,
-# 	},
-# 	{
-# 		"doctype": "{doctype_2}",
-# 		"filter_by": "{filter_by}",
-# 		"partial": 1,
-# 	},
-# 	{
-# 		"doctype": "{doctype_3}",
-# 		"strict": False,
-# 	},
-# 	{
-# 		"doctype": "{doctype_4}"
-# 	}
-# ]
-
-# Authentication and authorization
-# --------------------------------
-
-# auth_hooks = [
-# 	"rapifuzz_people_ops.auth.validate"
-# ]
-
-# Automatically update python controller files with type annotations for this app.
-# export_python_type_annotations = True
-
-# default_log_clearing_doctypes = {
-# 	"Logging DocType Name": 30  # days to retain logs
-# }
-
-# Translation
-# ------------
-# List of apps whose translatable strings should be excluded from this app's translations.
-# ignore_translatable_strings_from = []
-
+fixtures = []

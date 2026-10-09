@@ -1,0 +1,413 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-05 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "section_22",
+   "fieldtype": "Section Break",
+   "label": "Employee"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_23",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "fetch_from": "employee.department",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "fetch_from": "employee.company",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "employee_user",
+   "fieldtype": "Link",
+   "label": "Employee User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "manager_user",
+   "fieldtype": "Link",
+   "label": "Manager User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "functional_head_user",
+   "fieldtype": "Link",
+   "label": "Functional Head User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "section_24",
+   "fieldtype": "Section Break",
+   "label": "Role Mapping"
+  },
+  {
+   "fieldname": "function",
+   "fieldtype": "Link",
+   "label": "Function",
+   "options": "Role Function",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "technology",
+   "fieldtype": "Link",
+   "label": "Technology Track",
+   "options": "Technology Track"
+  },
+  {
+   "fieldname": "column_25",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "seniority",
+   "fieldtype": "Select",
+   "label": "Seniority",
+   "options": "\nFresher\nJunior\nMid\nSenior\nLead"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date (Day 1)",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_26",
+   "fieldtype": "Section Break",
+   "label": "People"
+  },
+  {
+   "fieldname": "manager",
+   "fieldtype": "Link",
+   "label": "Reporting Manager",
+   "options": "Employee",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "manager_name",
+   "fieldtype": "Data",
+   "label": "Manager Name",
+   "fetch_from": "manager.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_27",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "peer_reviewer",
+   "fieldtype": "Link",
+   "label": "Peer Reviewer",
+   "options": "User",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "hr_owner",
+   "fieldtype": "Link",
+   "label": "HR Owner",
+   "options": "User",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "section_28",
+   "fieldtype": "Section Break",
+   "label": "Template & Calendar"
+  },
+  {
+   "fieldname": "template",
+   "fieldtype": "Link",
+   "label": "Role Plan Template",
+   "options": "Role Plan Template",
+   "reqd": 1
+  },
+  {
+   "fieldname": "template_version",
+   "fieldtype": "Int",
+   "label": "Template Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_29",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "label": "Holiday List",
+   "options": "Holiday List"
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "Planned End (Day N)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "duration_working_days",
+   "fieldtype": "Int",
+   "label": "Working Days",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_30",
+   "fieldtype": "Section Break",
+   "label": "Plan Items"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Plan Items",
+   "options": "Induction Plan Item"
+  },
+  {
+   "fieldname": "section_31",
+   "fieldtype": "Section Break",
+   "label": "Progress"
+  },
+  {
+   "fieldname": "completion_percent",
+   "fieldtype": "Percent",
+   "label": "Completion %",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "average_score",
+   "fieldtype": "Percent",
+   "label": "Average Score",
+   "read_only": 1
+  },
+  {
+   "fieldname": "overdue_items",
+   "fieldtype": "Int",
+   "label": "Overdue Items",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_32",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "completed_on",
+   "fieldtype": "Date",
+   "label": "Completed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "certification_level",
+   "fieldtype": "Data",
+   "label": "Level Awarded",
+   "read_only": 1
+  },
+  {
+   "fieldname": "probation_plan",
+   "fieldtype": "Link",
+   "label": "Probation Plan",
+   "options": "Probation Plan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Link",
+   "label": "Status",
+   "options": "Workflow State",
+   "hidden": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1,
+   "search_index": 1,
+   "in_standard_filter": 1
+  }
+ ],
+ "field_order": [
+  "section_22",
+  "employee",
+  "employee_name",
+  "column_23",
+  "department",
+  "company",
+  "employee_user",
+  "manager_user",
+  "functional_head_user",
+  "section_24",
+  "function",
+  "technology",
+  "column_25",
+  "seniority",
+  "start_date",
+  "section_26",
+  "manager",
+  "manager_name",
+  "column_27",
+  "peer_reviewer",
+  "hr_owner",
+  "section_28",
+  "template",
+  "template_version",
+  "column_29",
+  "holiday_list",
+  "end_date",
+  "duration_working_days",
+  "section_30",
+  "items",
+  "section_31",
+  "completion_percent",
+  "average_score",
+  "overdue_items",
+  "column_32",
+  "completed_on",
+  "certification_level",
+  "probation_plan",
+  "remarks",
+  "workflow_state"
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [
+  {
+   "link_doctype": "Assignment Submission",
+   "link_fieldname": "induction_plan",
+   "group": "Execution"
+  },
+  {
+   "link_doctype": "Assignment Review",
+   "link_fieldname": "induction_plan",
+   "group": "Execution"
+  },
+  {
+   "link_doctype": "Daily Work Report",
+   "link_fieldname": "induction_plan",
+   "group": "Execution"
+  }
+ ],
+ "modified": "2026-10-05 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Induction",
+ "name": "Induction Plan",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "share": 1,
+   "email": 1
+  },
+  {
+   "role": "HR Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "HR User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Functional Head",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Peer Reviewer",
+   "permlevel": 0,
+   "read": 1
+  },
+  {
+   "role": "People Ops Leadership",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Employee",
+   "permlevel": 0,
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:IND-{YY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "employee_name",
+ "search_fields": "employee,employee_name,function"
+}

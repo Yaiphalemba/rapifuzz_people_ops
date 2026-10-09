@@ -1,0 +1,201 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-05 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "section_100",
+   "fieldtype": "Section Break",
+   "label": "Validation"
+  },
+  {
+   "fieldname": "artifact",
+   "fieldtype": "Link",
+   "label": "Artifact",
+   "options": "Security Artifact",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "research_item",
+   "fieldtype": "Link",
+   "label": "Research Item",
+   "options": "Security Research Item",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "artifact_version",
+   "fieldtype": "Int",
+   "label": "Artifact Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewer",
+   "fieldtype": "Link",
+   "label": "Peer Reviewer",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "column_101",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nCompleted",
+   "default": "Pending",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "decision",
+   "fieldtype": "Select",
+   "label": "Decision",
+   "options": "\nApprove\nReject",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reproduction_status",
+   "fieldtype": "Select",
+   "label": "Independent Reproduction",
+   "options": "\nReproduced\nPartially Reproduced\nNot Reproduced",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_102",
+   "fieldtype": "Section Break",
+   "label": "Independent Attempt"
+  },
+  {
+   "fieldname": "reproduction_steps",
+   "fieldtype": "Text Editor",
+   "label": "Steps Followed by Reviewer"
+  },
+  {
+   "fieldname": "findings",
+   "fieldtype": "Text Editor",
+   "label": "Findings"
+  },
+  {
+   "fieldname": "evidence",
+   "fieldtype": "Attach",
+   "label": "Evidence"
+  },
+  {
+   "fieldname": "completed_on",
+   "fieldtype": "Datetime",
+   "label": "Completed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "researcher_user",
+   "fieldtype": "Link",
+   "label": "Researcher User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "manager_user",
+   "fieldtype": "Link",
+   "label": "Manager User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  }
+ ],
+ "field_order": [
+  "section_100",
+  "artifact",
+  "research_item",
+  "artifact_version",
+  "reviewer",
+  "column_101",
+  "status",
+  "decision",
+  "reproduction_status",
+  "section_102",
+  "reproduction_steps",
+  "findings",
+  "evidence",
+  "completed_on",
+  "researcher_user",
+  "manager_user"
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-05 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Security Research",
+ "name": "Peer Validation",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "share": 1
+  },
+  {
+   "role": "People Ops Security Reviewer",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Functional Head",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Peer Reviewer",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "Employee",
+   "permlevel": 0,
+   "read": 1
+  },
+  {
+   "role": "People Ops Manager",
+   "permlevel": 0,
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:PVL-{YY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "artifact",
+ "search_fields": "artifact,reviewer,decision"
+}

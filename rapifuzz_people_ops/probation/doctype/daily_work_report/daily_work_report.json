@@ -1,0 +1,267 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-05 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "section_47",
+   "fieldtype": "Section Break",
+   "label": "Report"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "report_date",
+   "fieldtype": "Date",
+   "label": "Report Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_48",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "program_type",
+   "fieldtype": "Select",
+   "label": "Programme",
+   "options": "Induction\nProbation",
+   "default": "Induction"
+  },
+  {
+   "fieldname": "induction_plan",
+   "fieldtype": "Link",
+   "label": "Induction Plan",
+   "options": "Induction Plan"
+  },
+  {
+   "fieldname": "probation_plan",
+   "fieldtype": "Link",
+   "label": "Probation Plan",
+   "options": "Probation Plan"
+  },
+  {
+   "fieldname": "employee_user",
+   "fieldtype": "Link",
+   "label": "Employee User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "manager_user",
+   "fieldtype": "Link",
+   "label": "Manager User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "functional_head_user",
+   "fieldtype": "Link",
+   "label": "Functional Head User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "section_49",
+   "fieldtype": "Section Break",
+   "label": "Daily Report"
+  },
+  {
+   "fieldname": "objective",
+   "fieldtype": "Small Text",
+   "label": "Objective"
+  },
+  {
+   "fieldname": "work_completed",
+   "fieldtype": "Text",
+   "label": "Work Completed"
+  },
+  {
+   "fieldname": "deliverables",
+   "fieldtype": "Text",
+   "label": "Deliverables"
+  },
+  {
+   "fieldname": "problems",
+   "fieldtype": "Text",
+   "label": "Problems"
+  },
+  {
+   "fieldname": "how_solved",
+   "fieldtype": "Text",
+   "label": "How Solved"
+  },
+  {
+   "fieldname": "what_learned",
+   "fieldtype": "Text",
+   "label": "What I Learned"
+  },
+  {
+   "fieldname": "pending_items",
+   "fieldtype": "Text",
+   "label": "Pending Items"
+  },
+  {
+   "fieldname": "tomorrows_plan",
+   "fieldtype": "Text",
+   "label": "Tomorrow's Plan"
+  },
+  {
+   "fieldname": "section_50",
+   "fieldtype": "Section Break",
+   "label": "Manager"
+  },
+  {
+   "fieldname": "manager_comments",
+   "fieldtype": "Text",
+   "label": "Manager Comments"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSubmitted\nReviewed",
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "reviewed_by",
+   "fieldtype": "Link",
+   "label": "Reviewed By",
+   "options": "User",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "reviewed_on",
+   "fieldtype": "Datetime",
+   "label": "Reviewed On",
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "section_47",
+  "employee",
+  "employee_name",
+  "report_date",
+  "column_48",
+  "program_type",
+  "induction_plan",
+  "probation_plan",
+  "employee_user",
+  "manager_user",
+  "functional_head_user",
+  "section_49",
+  "objective",
+  "work_completed",
+  "deliverables",
+  "problems",
+  "how_solved",
+  "what_learned",
+  "pending_items",
+  "tomorrows_plan",
+  "section_50",
+  "manager_comments",
+  "status",
+  "reviewed_by",
+  "reviewed_on"
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-05 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Probation",
+ "name": "Daily Work Report",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "share": 1
+  },
+  {
+   "role": "Employee",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "print": 1
+  },
+  {
+   "role": "People Ops Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Functional Head",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "HR Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "HR User",
+   "permlevel": 0,
+   "read": 1
+  },
+  {
+   "role": "People Ops Leadership",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:DWR-{YY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "employee_name",
+ "search_fields": "employee_name,report_date"
+}

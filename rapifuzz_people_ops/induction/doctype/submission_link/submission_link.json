@@ -1,0 +1,53 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-05 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "link_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Git / GitHub\nJIRA Issue\nDocument\nDemo / Recording\nOther",
+   "default": "Git / GitHub",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "url",
+   "fieldtype": "Data",
+   "label": "URL / Reference",
+   "options": "URL",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Data",
+   "label": "Note",
+   "in_list_view": 1,
+   "columns": 3
+  }
+ ],
+ "field_order": [
+  "link_type",
+  "url",
+  "note"
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-05 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Induction",
+ "name": "Submission Link",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "editable_grid": 1,
+ "istable": 1
+}

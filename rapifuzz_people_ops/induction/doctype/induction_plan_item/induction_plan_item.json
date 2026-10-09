@@ -1,0 +1,191 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-05 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "day_number",
+   "fieldtype": "Int",
+   "label": "Day",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "task",
+   "fieldtype": "Data",
+   "label": "Task",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due Date",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "reviewer",
+   "fieldtype": "Link",
+   "label": "Reviewer",
+   "options": "User",
+   "in_list_view": 1,
+   "columns": 2,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Assigned\nIn Progress\nSubmitted\nUnder Review\nRework Required\nResubmitted\nApproved",
+   "default": "Assigned",
+   "in_list_view": 1,
+   "columns": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "score",
+   "fieldtype": "Percent",
+   "label": "Score",
+   "in_list_view": 1,
+   "columns": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "objective",
+   "fieldtype": "Small Text",
+   "label": "Objective / Topics"
+  },
+  {
+   "fieldname": "assignment",
+   "fieldtype": "Small Text",
+   "label": "Assignment"
+  },
+  {
+   "fieldname": "assignment_type",
+   "fieldtype": "Select",
+   "label": "Assignment Type",
+   "options": "Study & Write-up\nDocument\nPresentation\nPractical Exercise\nCoding\nTest Artefacts\nResearch\nRole Play\nAssessment\nOther"
+  },
+  {
+   "fieldname": "deliverable_type",
+   "fieldtype": "Select",
+   "label": "Deliverable Type",
+   "options": "Document\nPresentation\nCode / Repository\nTest Evidence\nSpreadsheet / Tracker\nRecording / Role Play\nOther"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Low\nMedium\nHigh",
+   "default": "Medium"
+  },
+  {
+   "fieldname": "reviewer_role",
+   "fieldtype": "Select",
+   "label": "Reviewer Role",
+   "options": "Manager\nFunctional Head\nPeer Reviewer\nQA Reviewer\nSecurity Reviewer\nHR"
+  },
+  {
+   "fieldname": "weight",
+   "fieldtype": "Float",
+   "label": "Weight",
+   "default": "1"
+  },
+  {
+   "fieldname": "is_mandatory",
+   "fieldtype": "Check",
+   "label": "Mandatory",
+   "default": "1"
+  },
+  {
+   "fieldname": "latest_submission",
+   "fieldtype": "Link",
+   "label": "Latest Submission",
+   "options": "Assignment Submission",
+   "read_only": 1
+  },
+  {
+   "fieldname": "submission_count",
+   "fieldtype": "Int",
+   "label": "Submissions",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Date",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_template_item",
+   "fieldtype": "Data",
+   "label": "Source Template Item",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "reminder_sent_on",
+   "fieldtype": "Date",
+   "label": "Reminder Sent On",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "overdue_notified_on",
+   "fieldtype": "Date",
+   "label": "Overdue Notified On",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "escalated_on",
+   "fieldtype": "Date",
+   "label": "Escalated On",
+   "hidden": 1,
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "day_number",
+  "task",
+  "due_date",
+  "reviewer",
+  "status",
+  "score",
+  "objective",
+  "assignment",
+  "assignment_type",
+  "deliverable_type",
+  "priority",
+  "reviewer_role",
+  "weight",
+  "is_mandatory",
+  "latest_submission",
+  "submission_count",
+  "approved_on",
+  "source_template_item",
+  "reminder_sent_on",
+  "overdue_notified_on",
+  "escalated_on"
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-05 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Induction",
+ "name": "Induction Plan Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "editable_grid": 1,
+ "istable": 1
+}

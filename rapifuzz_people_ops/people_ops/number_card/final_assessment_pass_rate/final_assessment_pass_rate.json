@@ -1,0 +1,18 @@
+{
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Final Assessment Pass Rate",
+ "module": "People Ops",
+ "name": "Final Assessment Pass Rate",
+ "type": "Custom",
+ "method": "rapifuzz_people_ops.dashboards.card_pass_rate",
+ "show_percentage_stats": 0,
+ "color": "#29CD42",
+ "creation": "2026-10-05 09:00:00.000000",
+ "modified": "2026-10-05 09:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator"
+}

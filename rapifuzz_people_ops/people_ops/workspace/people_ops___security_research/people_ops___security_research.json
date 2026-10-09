@@ -1,0 +1,149 @@
+{
+ "charts": [
+  {
+   "chart_name": "Security Research Pipeline",
+   "label": "Security Research Pipeline"
+  }
+ ],
+ "content": "[{\"id\":\"GKFSufrdZS\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Security Research</b></span>\",\"col\":12}},{\"id\":\"lB5er8bOfZ\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Research Queue\",\"col\":3}},{\"id\":\"qfM2oeq3hD\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"My Pending Peer Validations\",\"col\":3}},{\"id\":\"avJA76rNic\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Awaiting Security Lead Approval\",\"col\":3}},{\"id\":\"HTp8hkqdlm\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Published Research\",\"col\":3}},{\"id\":\"7tOtHWnsCG\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Security Research Pipeline\",\"col\":12}},{\"id\":\"RlrwZbqcab\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Shortcuts</b></span>\",\"col\":12}},{\"id\":\"UGJmGEp7Cg\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Security Research Item\",\"col\":3}},{\"id\":\"Q0PBQFI14z\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Security Artifact\",\"col\":3}},{\"id\":\"GtSnovm14T\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Peer Validation\",\"col\":3}},{\"id\":\"UOizwd1iae\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Real World Validation\",\"col\":3}},{\"id\":\"OV4qBkdfQ1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Training Lab Template\",\"col\":3}},{\"id\":\"y3GQsMpSsc\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Evidence Register\",\"col\":3}},{\"id\":\"DlkrCaqx9v\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Reports &amp; Setup</b></span>\",\"col\":12}},{\"id\":\"Jupc94tnwl\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}}]",
+ "creation": "2026-10-05 09:00:00",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "shield",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "People Ops - Security Research",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Security Research Pipeline",
+   "link_count": 0,
+   "link_to": "Security Research Pipeline",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Training Lab Pipeline",
+   "link_count": 0,
+   "link_to": "Training Lab Pipeline",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Reviewer Queue",
+   "link_count": 0,
+   "link_to": "Reviewer Queue",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-10-09 10:19:10.059796",
+ "modified_by": "Administrator",
+ "module": "People Ops",
+ "name": "People Ops - Security Research",
+ "number_cards": [
+  {
+   "label": "Research Queue",
+   "number_card_name": "Research Queue"
+  },
+  {
+   "label": "My Pending Peer Validations",
+   "number_card_name": "My Pending Peer Validations"
+  },
+  {
+   "label": "Awaiting Security Lead Approval",
+   "number_card_name": "Awaiting Security Lead Approval"
+  },
+  {
+   "label": "Published Research",
+   "number_card_name": "Published Research"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "People Ops - My Journey",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "People Ops Security Reviewer"
+  },
+  {
+   "role": "People Ops Peer Reviewer"
+  },
+  {
+   "role": "People Ops Functional Head"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 43.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Security Research Item",
+   "link_to": "Security Research Item",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Security Artifact",
+   "link_to": "Security Artifact",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Peer Validation",
+   "link_to": "Peer Validation",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Real World Validation",
+   "link_to": "Real World Validation",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Training Lab Template",
+   "link_to": "Training Lab Template",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Evidence Register",
+   "link_to": "Evidence Register",
+   "type": "DocType"
+  }
+ ],
+ "title": "People Ops - Security Research"
+}

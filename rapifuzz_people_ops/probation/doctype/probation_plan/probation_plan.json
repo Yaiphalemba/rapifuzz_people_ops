@@ -1,0 +1,526 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-05 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "section_51",
+   "fieldtype": "Section Break",
+   "label": "Employee"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_52",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "fetch_from": "employee.department",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "fetch_from": "employee.company",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "employee_user",
+   "fieldtype": "Link",
+   "label": "Employee User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "manager_user",
+   "fieldtype": "Link",
+   "label": "Manager User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "functional_head_user",
+   "fieldtype": "Link",
+   "label": "Functional Head User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "section_53",
+   "fieldtype": "Section Break",
+   "label": "Role Mapping"
+  },
+  {
+   "fieldname": "function",
+   "fieldtype": "Link",
+   "label": "Function",
+   "options": "Role Function",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "technology",
+   "fieldtype": "Link",
+   "label": "Technology Track",
+   "options": "Technology Track"
+  },
+  {
+   "fieldname": "column_54",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "seniority",
+   "fieldtype": "Select",
+   "label": "Seniority",
+   "options": "\nFresher\nJunior\nMid\nSenior\nLead"
+  },
+  {
+   "fieldname": "plan_kind",
+   "fieldtype": "Select",
+   "label": "Plan Kind",
+   "options": "Standard\nExtension\nImprovement Plan",
+   "default": "Standard",
+   "read_only": 1
+  },
+  {
+   "fieldname": "previous_plan",
+   "fieldtype": "Link",
+   "label": "Previous Plan",
+   "options": "Probation Plan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_55",
+   "fieldtype": "Section Break",
+   "label": "People"
+  },
+  {
+   "fieldname": "manager",
+   "fieldtype": "Link",
+   "label": "Reporting Manager",
+   "options": "Employee",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "manager_name",
+   "fieldtype": "Data",
+   "label": "Manager Name",
+   "fetch_from": "manager.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_56",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "peer_reviewer",
+   "fieldtype": "Link",
+   "label": "Peer Reviewer",
+   "options": "User",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "hr_owner",
+   "fieldtype": "Link",
+   "label": "HR Owner",
+   "options": "User",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "section_57",
+   "fieldtype": "Section Break",
+   "label": "Programme"
+  },
+  {
+   "fieldname": "template",
+   "fieldtype": "Link",
+   "label": "Probation Template",
+   "options": "Role Plan Template",
+   "mandatory_depends_on": "eval:doc.plan_kind=='Standard'"
+  },
+  {
+   "fieldname": "template_version",
+   "fieldtype": "Int",
+   "label": "Template Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plan_type",
+   "fieldtype": "Data",
+   "label": "Plan Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rubric",
+   "fieldtype": "Link",
+   "label": "Rubric",
+   "options": "Evaluation Rubric"
+  },
+  {
+   "fieldname": "column_58",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date (Day 1)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "duration_working_days",
+   "fieldtype": "Int",
+   "label": "Planned Working Days",
+   "read_only": 1
+  },
+  {
+   "fieldname": "planned_end",
+   "fieldtype": "Date",
+   "label": "Planned End",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "minimum_end_date",
+   "fieldtype": "Date",
+   "label": "Earliest End",
+   "read_only": 1
+  },
+  {
+   "fieldname": "final_assessment_start",
+   "fieldtype": "Date",
+   "label": "Final Assessment Starts",
+   "read_only": 1
+  },
+  {
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "label": "Holiday List",
+   "options": "Holiday List"
+  },
+  {
+   "fieldname": "section_59",
+   "fieldtype": "Section Break",
+   "label": "Linked Records"
+  },
+  {
+   "fieldname": "induction_plan",
+   "fieldtype": "Link",
+   "label": "Induction Plan",
+   "options": "Induction Plan"
+  },
+  {
+   "fieldname": "certification",
+   "fieldtype": "Link",
+   "label": "Certification",
+   "options": "Probation Certification",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decision",
+   "fieldtype": "Link",
+   "label": "Decision",
+   "options": "Probation Decision",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_60",
+   "fieldtype": "Section Break",
+   "label": "Scores"
+  },
+  {
+   "fieldname": "overall_score",
+   "fieldtype": "Percent",
+   "label": "Overall Score",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "induction_score",
+   "fieldtype": "Percent",
+   "label": "Induction Score",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviews_score",
+   "fieldtype": "Percent",
+   "label": "Reviews Score",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assessments_score",
+   "fieldtype": "Percent",
+   "label": "Assessments Score",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_61",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "outcome_band",
+   "fieldtype": "Data",
+   "label": "Outcome Band",
+   "read_only": 1
+  },
+  {
+   "fieldname": "suggested_level",
+   "fieldtype": "Data",
+   "label": "Suggested Level",
+   "read_only": 1
+  },
+  {
+   "fieldname": "risk_status",
+   "fieldtype": "Select",
+   "label": "Risk Status",
+   "options": "On Track\nWatch\nAt Risk",
+   "default": "On Track",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "current_phase",
+   "fieldtype": "Data",
+   "label": "Current Phase",
+   "read_only": 1
+  },
+  {
+   "fieldname": "completion_percent",
+   "fieldtype": "Percent",
+   "label": "Programme Elapsed %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_62",
+   "fieldtype": "Section Break",
+   "label": "Score Snapshot",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "score_snapshot",
+   "fieldtype": "Code",
+   "label": "Score Snapshot (JSON)",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_63",
+   "fieldtype": "Section Break",
+   "label": "Phases"
+  },
+  {
+   "fieldname": "phases",
+   "fieldtype": "Table",
+   "label": "Phases",
+   "options": "Probation Phase"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Link",
+   "label": "Status",
+   "options": "Workflow State",
+   "hidden": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1,
+   "search_index": 1,
+   "in_standard_filter": 1
+  }
+ ],
+ "field_order": [
+  "section_51",
+  "employee",
+  "employee_name",
+  "column_52",
+  "department",
+  "company",
+  "employee_user",
+  "manager_user",
+  "functional_head_user",
+  "section_53",
+  "function",
+  "technology",
+  "column_54",
+  "seniority",
+  "plan_kind",
+  "previous_plan",
+  "section_55",
+  "manager",
+  "manager_name",
+  "column_56",
+  "peer_reviewer",
+  "hr_owner",
+  "section_57",
+  "template",
+  "template_version",
+  "plan_type",
+  "rubric",
+  "column_58",
+  "start_date",
+  "duration_working_days",
+  "planned_end",
+  "minimum_end_date",
+  "final_assessment_start",
+  "holiday_list",
+  "section_59",
+  "induction_plan",
+  "certification",
+  "decision",
+  "section_60",
+  "overall_score",
+  "induction_score",
+  "reviews_score",
+  "assessments_score",
+  "column_61",
+  "outcome_band",
+  "suggested_level",
+  "risk_status",
+  "current_phase",
+  "completion_percent",
+  "section_62",
+  "score_snapshot",
+  "section_63",
+  "phases",
+  "remarks",
+  "workflow_state"
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [
+  {
+   "link_doctype": "Probation Review",
+   "link_fieldname": "probation_plan",
+   "group": "Execution"
+  },
+  {
+   "link_doctype": "Probation Assessment",
+   "link_fieldname": "probation_plan",
+   "group": "Execution"
+  },
+  {
+   "link_doctype": "Daily Work Report",
+   "link_fieldname": "probation_plan",
+   "group": "Execution"
+  }
+ ],
+ "modified": "2026-10-05 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Probation",
+ "name": "Probation Plan",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "share": 1,
+   "email": 1
+  },
+  {
+   "role": "HR Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "HR User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Functional Head",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Peer Reviewer",
+   "permlevel": 0,
+   "read": 1
+  },
+  {
+   "role": "People Ops Leadership",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Employee",
+   "permlevel": 0,
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:PRB-{YY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "employee_name",
+ "search_fields": "employee,employee_name,function,plan_type"
+}

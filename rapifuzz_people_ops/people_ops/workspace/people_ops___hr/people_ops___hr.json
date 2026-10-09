@@ -1,0 +1,246 @@
+{
+ "charts": [
+  {
+   "chart_name": "Induction Plans by Status",
+   "label": "Induction Plans by Status"
+  },
+  {
+   "chart_name": "Probation Plans by Status",
+   "label": "Probation Plans by Status"
+  }
+ ],
+ "content": "[{\"id\":\"u8jzPde0Ig\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>HR Operations</b></span>\",\"col\":12}},{\"id\":\"xLd6GncfBA\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Active Inductions\",\"col\":4}},{\"id\":\"epfJBd0Kh8\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Plans Pending Approval\",\"col\":4}},{\"id\":\"oOOL8dKLzd\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Active Probations\",\"col\":4}},{\"id\":\"ocJ2isAjIh\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"At-Risk Probations\",\"col\":4}},{\"id\":\"KtJ0RlgLKO\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Final Decisions Pending\",\"col\":4}},{\"id\":\"mxgJTeKdNn\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Certified Employees\",\"col\":4}},{\"id\":\"FRIBXuDL7D\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Induction Plans by Status\",\"col\":6}},{\"id\":\"xtpYlSXpfK\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Probation Plans by Status\",\"col\":6}},{\"id\":\"tHF4vUCsMe\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Shortcuts</b></span>\",\"col\":12}},{\"id\":\"hGAkWvj7FA\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Induction Plan\",\"col\":3}},{\"id\":\"c9QeWJKY40\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Plan\",\"col\":3}},{\"id\":\"uvSwMFLZDe\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Decision\",\"col\":3}},{\"id\":\"1f8rESQedU\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Certification\",\"col\":3}},{\"id\":\"StPKR0CsTy\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Employee\",\"col\":3}},{\"id\":\"4Qwb8DwkNh\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Role Plan Template\",\"col\":3}},{\"id\":\"FdnXsiVpzz\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Evaluation Rubric\",\"col\":3}},{\"id\":\"63FfkCzJr4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"People Ops Settings\",\"col\":3}},{\"id\":\"i0B3JrTAwR\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Reports &amp; Setup</b></span>\",\"col\":12}},{\"id\":\"4y9ojfljoQ\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}},{\"id\":\"oaF1Llqsaj\",\"type\":\"card\",\"data\":{\"card_name\":\"Setup\",\"col\":4}}]",
+ "creation": "2026-10-05 09:00:00",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "users",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "People Ops - HR",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 5,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Employee Induction Status",
+   "link_count": 0,
+   "link_to": "Employee Induction Status",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Probation Dashboard",
+   "link_count": 0,
+   "link_to": "Probation Dashboard",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "At-Risk Employees",
+   "link_count": 0,
+   "link_to": "At-Risk Employees",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Certification Register",
+   "link_count": 0,
+   "link_to": "Certification Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Assignment Performance",
+   "link_count": 0,
+   "link_to": "Assignment Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Role Function",
+   "link_count": 0,
+   "link_to": "Role Function",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Technology Track",
+   "link_count": 0,
+   "link_to": "Technology Track",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "People Ops Settings",
+   "link_count": 0,
+   "link_to": "People Ops Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Evidence Register",
+   "link_count": 0,
+   "link_to": "Evidence Register",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-10-09 10:20:14.611416",
+ "modified_by": "Administrator",
+ "module": "People Ops",
+ "name": "People Ops - HR",
+ "number_cards": [
+  {
+   "label": "Active Inductions",
+   "number_card_name": "Active Inductions"
+  },
+  {
+   "label": "Plans Pending Approval",
+   "number_card_name": "Plans Pending Approval"
+  },
+  {
+   "label": "Active Probations",
+   "number_card_name": "Active Probations"
+  },
+  {
+   "label": "At-Risk Probations",
+   "number_card_name": "At-Risk Probations"
+  },
+  {
+   "label": "Final Decisions Pending",
+   "number_card_name": "Final Decisions Pending"
+  },
+  {
+   "label": "Certified Employees",
+   "number_card_name": "Certified Employees"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "HR Manager"
+  },
+  {
+   "role": "HR User"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 38.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Induction Plan",
+   "link_to": "Induction Plan",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Probation Plan",
+   "link_to": "Probation Plan",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Probation Decision",
+   "link_to": "Probation Decision",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Probation Certification",
+   "link_to": "Probation Certification",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Employee",
+   "link_to": "Employee",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Role Plan Template",
+   "link_to": "Role Plan Template",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Evaluation Rubric",
+   "link_to": "Evaluation Rubric",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "People Ops Settings",
+   "link_to": "People Ops Settings",
+   "type": "DocType"
+  }
+ ],
+ "title": "People Ops - HR"
+}

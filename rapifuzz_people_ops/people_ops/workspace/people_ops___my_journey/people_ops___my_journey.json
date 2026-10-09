@@ -1,0 +1,93 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"aE6PwZPf1Q\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>My Induction &amp; Probation</b></span>\",\"col\":12}},{\"id\":\"h6yYTWmE4l\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Shortcuts</b></span>\",\"col\":12}},{\"id\":\"BYOvfZ8UzD\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Induction Plan\",\"col\":3}},{\"id\":\"zV8fUkkibj\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Assignment Submission\",\"col\":3}},{\"id\":\"L5DZPjN0ME\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Daily Work Report\",\"col\":3}},{\"id\":\"Q7wjJJibaZ\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Plan\",\"col\":3}},{\"id\":\"UPgHV7iB3m\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Review\",\"col\":3}},{\"id\":\"03nbqnsGpW\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Assessment\",\"col\":3}},{\"id\":\"LuqIA1id6V\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Evidence Register\",\"col\":3}},{\"id\":\"w5DQL05HA0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Certification\",\"col\":3}}]",
+ "creation": "2026-10-05 09:00:00",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "heart",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "People Ops - My Journey",
+ "links": [],
+ "modified": "2026-10-09 10:01:08.611342",
+ "modified_by": "Administrator",
+ "module": "People Ops",
+ "name": "People Ops - My Journey",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "Employee"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 40.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Induction Plan",
+   "link_to": "Induction Plan",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Assignment Submission",
+   "link_to": "Assignment Submission",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Daily Work Report",
+   "link_to": "Daily Work Report",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Probation Plan",
+   "link_to": "Probation Plan",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Probation Review",
+   "link_to": "Probation Review",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Probation Assessment",
+   "link_to": "Probation Assessment",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Evidence Register",
+   "link_to": "Evidence Register",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Probation Certification",
+   "link_to": "Probation Certification",
+   "type": "DocType"
+  }
+ ],
+ "title": "People Ops - My Journey"
+}

@@ -1,0 +1,384 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-05 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "section_33",
+   "fieldtype": "Section Break",
+   "label": "Assignment"
+  },
+  {
+   "fieldname": "induction_plan",
+   "fieldtype": "Link",
+   "label": "Induction Plan",
+   "options": "Induction Plan",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "plan_item",
+   "fieldtype": "Data",
+   "label": "Plan Item Row",
+   "read_only": 1,
+   "hidden": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "plan_item_title",
+   "fieldtype": "Data",
+   "label": "Task",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "day_number",
+   "fieldtype": "Int",
+   "label": "Day",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_34",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "submission_version",
+   "fieldtype": "Int",
+   "label": "Version",
+   "default": "1",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "previous_submission",
+   "fieldtype": "Link",
+   "label": "Previous Version",
+   "options": "Assignment Submission",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "submitted_on",
+   "fieldtype": "Datetime",
+   "label": "Submitted On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_35",
+   "fieldtype": "Section Break",
+   "label": "Employee"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_36",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "reviewer",
+   "fieldtype": "Link",
+   "label": "Reviewer",
+   "options": "User",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "peer_reviewer",
+   "fieldtype": "Link",
+   "label": "Peer Reviewer",
+   "options": "User",
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "employee_user",
+   "fieldtype": "Link",
+   "label": "Employee User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "manager_user",
+   "fieldtype": "Link",
+   "label": "Manager User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "functional_head_user",
+   "fieldtype": "Link",
+   "label": "Functional Head User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "section_37",
+   "fieldtype": "Section Break",
+   "label": "Response"
+  },
+  {
+   "fieldname": "response",
+   "fieldtype": "Text Editor",
+   "label": "Explanation / Response"
+  },
+  {
+   "fieldname": "section_38",
+   "fieldtype": "Section Break",
+   "label": "Code & References"
+  },
+  {
+   "fieldname": "repository_url",
+   "fieldtype": "Data",
+   "label": "Repository URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "branch_or_commit",
+   "fieldtype": "Data",
+   "label": "Branch / Commit"
+  },
+  {
+   "fieldname": "column_39",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "jira_references",
+   "fieldtype": "Small Text",
+   "label": "JIRA Issue References"
+  },
+  {
+   "fieldname": "reference_links",
+   "fieldtype": "Table",
+   "label": "Reference Links",
+   "options": "Submission Link"
+  },
+  {
+   "fieldname": "section_40",
+   "fieldtype": "Section Break",
+   "label": "Review Outcome"
+  },
+  {
+   "fieldname": "latest_score",
+   "fieldtype": "Percent",
+   "label": "Latest Score",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "latest_decision",
+   "fieldtype": "Data",
+   "label": "Latest Decision",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "rework_reason",
+   "fieldtype": "Small Text",
+   "label": "Rework Reason",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_41",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "revised_due_date",
+   "fieldtype": "Date",
+   "label": "Revised Due Date",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "is_locked",
+   "fieldtype": "Check",
+   "label": "Locked (approved)",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSubmitted\nUnder Review\nRework Required\nApproved\nSuperseded",
+   "default": "Draft",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  }
+ ],
+ "field_order": [
+  "section_33",
+  "induction_plan",
+  "plan_item",
+  "plan_item_title",
+  "day_number",
+  "column_34",
+  "submission_version",
+  "previous_submission",
+  "submitted_on",
+  "due_date",
+  "section_35",
+  "employee",
+  "employee_name",
+  "column_36",
+  "reviewer",
+  "peer_reviewer",
+  "employee_user",
+  "manager_user",
+  "functional_head_user",
+  "section_37",
+  "response",
+  "section_38",
+  "repository_url",
+  "branch_or_commit",
+  "column_39",
+  "jira_references",
+  "reference_links",
+  "section_40",
+  "latest_score",
+  "latest_decision",
+  "rework_reason",
+  "column_41",
+  "revised_due_date",
+  "is_locked",
+  "status"
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [
+  {
+   "link_doctype": "Assignment Review",
+   "link_fieldname": "reference_name",
+   "group": "Reviews"
+  }
+ ],
+ "modified": "2026-10-05 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Induction",
+ "name": "Assignment Submission",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "share": 1,
+   "email": 1
+  },
+  {
+   "role": "Employee",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "print": 1
+  },
+  {
+   "role": "People Ops Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Functional Head",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Peer Reviewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "HR Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "HR User",
+   "permlevel": 0,
+   "read": 1
+  },
+  {
+   "role": "People Ops Leadership",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops QA Reviewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Security Reviewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:SUB-{YY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "plan_item_title",
+ "search_fields": "employee_name,plan_item_title,induction_plan"
+}

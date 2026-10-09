@@ -1,0 +1,308 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-05 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "section_89",
+   "fieldtype": "Section Break",
+   "label": "Research"
+  },
+  {
+   "fieldname": "topic",
+   "fieldtype": "Data",
+   "label": "Topic",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "researcher",
+   "fieldtype": "Link",
+   "label": "Researcher",
+   "options": "Employee",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "researcher_name",
+   "fieldtype": "Data",
+   "label": "Researcher Name",
+   "fetch_from": "researcher.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_90",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "product_area",
+   "fieldtype": "Select",
+   "label": "Product Area",
+   "options": "\nAPIFUZZER\nFLOM\nCyberKshetra\nCRISISIM\nINTRACIS\nThreatensics\nCross-Product\nOther",
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "risk",
+   "fieldtype": "Select",
+   "label": "Risk",
+   "options": "\nLow\nMedium\nHigh\nCritical",
+   "default": "Medium",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "section_91",
+   "fieldtype": "Section Break",
+   "label": "Classification"
+  },
+  {
+   "fieldname": "cwe",
+   "fieldtype": "Data",
+   "label": "CWE"
+  },
+  {
+   "fieldname": "cve",
+   "fieldtype": "Data",
+   "label": "CVE"
+  },
+  {
+   "fieldname": "owasp",
+   "fieldtype": "Data",
+   "label": "OWASP Category"
+  },
+  {
+   "fieldname": "column_92",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Small Text",
+   "label": "Research Source (URL / paper / advisory)"
+  },
+  {
+   "fieldname": "scope_notes",
+   "fieldtype": "Small Text",
+   "label": "Scope & Approval Notes"
+  },
+  {
+   "fieldname": "section_93",
+   "fieldtype": "Section Break",
+   "label": "Pipeline"
+  },
+  {
+   "fieldname": "qa_regression_status",
+   "fieldtype": "Select",
+   "label": "QA Regression",
+   "options": "Not Started\nPassed\nFailed\nWaived",
+   "default": "Not Started"
+  },
+  {
+   "fieldname": "integration_target",
+   "fieldtype": "Data",
+   "label": "Product / Training Integration"
+  },
+  {
+   "fieldname": "release_version",
+   "fieldtype": "Data",
+   "label": "Release / Version Record"
+  },
+  {
+   "fieldname": "column_94",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "artifact_count",
+   "fieldtype": "Int",
+   "label": "Artifacts",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lead_approved_by",
+   "fieldtype": "Link",
+   "label": "Security Lead Approval By",
+   "options": "User",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "lead_approved_on",
+   "fieldtype": "Datetime",
+   "label": "Security Lead Approval On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stage_entered_on",
+   "fieldtype": "Datetime",
+   "label": "Stage Entered On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "researcher_user",
+   "fieldtype": "Link",
+   "label": "Researcher User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "manager_user",
+   "fieldtype": "Link",
+   "label": "Manager User",
+   "options": "User",
+   "hidden": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Link",
+   "label": "Status",
+   "options": "Workflow State",
+   "hidden": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1,
+   "search_index": 1,
+   "in_standard_filter": 1
+  }
+ ],
+ "field_order": [
+  "section_89",
+  "topic",
+  "researcher",
+  "researcher_name",
+  "column_90",
+  "product_area",
+  "risk",
+  "section_91",
+  "cwe",
+  "cve",
+  "owasp",
+  "column_92",
+  "source",
+  "scope_notes",
+  "section_93",
+  "qa_regression_status",
+  "integration_target",
+  "release_version",
+  "column_94",
+  "artifact_count",
+  "approved_on",
+  "lead_approved_by",
+  "lead_approved_on",
+  "stage_entered_on",
+  "researcher_user",
+  "manager_user",
+  "workflow_state"
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [
+  {
+   "link_doctype": "Security Artifact",
+   "link_fieldname": "research_item",
+   "group": "Validation"
+  },
+  {
+   "link_doctype": "Training Lab Template",
+   "link_fieldname": "research_item",
+   "group": "Publication"
+  }
+ ],
+ "modified": "2026-10-05 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Security Research",
+ "name": "Security Research Item",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "share": 1
+  },
+  {
+   "role": "People Ops Security Reviewer",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "People Ops Functional Head",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "People Ops Peer Reviewer",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "Employee",
+   "permlevel": 0,
+   "create": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "People Ops Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "HR Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "HR User",
+   "permlevel": 0,
+   "read": 1
+  },
+  {
+   "role": "People Ops Leadership",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:SRI-{YY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "topic",
+ "search_fields": "researcher_name,product_area,cwe,cve"
+}

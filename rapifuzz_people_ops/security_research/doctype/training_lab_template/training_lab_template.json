@@ -193,5 +193,6 @@
  "autoname": "format:TLT-{YY}-{####}",
  "naming_rule": "Expression",
  "title_field": "title",
- "search_fields": "product,template_type,difficulty,status"
+ "search_fields": "product,template_type,difficulty,status",
+ "allow_import": 1
 }

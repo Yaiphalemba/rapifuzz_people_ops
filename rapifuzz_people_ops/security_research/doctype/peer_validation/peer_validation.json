@@ -197,5 +197,6 @@
  "autoname": "format:PVL-{YY}-{#####}",
  "naming_rule": "Expression",
  "title_field": "artifact",
- "search_fields": "artifact,reviewer,decision"
+ "search_fields": "artifact,reviewer,decision",
+ "allow_import": 1
 }

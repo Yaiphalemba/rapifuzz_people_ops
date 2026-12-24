@@ -522,5 +522,6 @@
  "autoname": "format:PRB-{YY}-{#####}",
  "naming_rule": "Expression",
  "title_field": "employee_name",
- "search_fields": "employee,employee_name,function,plan_type"
+ "search_fields": "employee,employee_name,function,plan_type",
+ "allow_import": 1
 }

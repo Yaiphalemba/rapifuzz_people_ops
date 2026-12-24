@@ -279,5 +279,6 @@
  "states": [],
  "track_changes": 1,
  "title_field": "template_name",
- "search_fields": "template_type,function,technology,status"
+ "search_fields": "template_type,function,technology,status",
+ "allow_import": 1
 }

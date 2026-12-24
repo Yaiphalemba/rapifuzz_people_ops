@@ -304,5 +304,6 @@
  "autoname": "format:SRI-{YY}-{#####}",
  "naming_rule": "Expression",
  "title_field": "topic",
- "search_fields": "researcher_name,product_area,cwe,cve"
+ "search_fields": "researcher_name,product_area,cwe,cve",
+ "allow_import": 1
 }

@@ -260,5 +260,6 @@
  "autoname": "format:SAR-{YY}-{#####}",
  "naming_rule": "Expression",
  "title_field": "title",
- "search_fields": "research_item,artifact_type,classification"
+ "search_fields": "research_item,artifact_type,classification",
+ "allow_import": 1
 }

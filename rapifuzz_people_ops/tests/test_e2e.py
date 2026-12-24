@@ -452,6 +452,29 @@ class TestEndToEnd(FrappeTestCase):
 		self.assertEqual(frappe.db.get_value("Security Research Item", item.name, "workflow_state"), "Integrated/Published")
 		self.assertEqual(frappe.db.get_value("Security Artifact", art.name, "status"), "Validated")
 
+	def test_completed_peer_validation_created_directly_updates_the_artifact(self):
+		"""Bulk import can create already-completed validations; the artifact status must follow (approve / reject)."""
+		self.as_(self.emp_u)
+		item = frappe.get_doc({"doctype": "Security Research Item", "topic": "Import path check", "researcher": self.emp,
+			"product_area": "FLOM", "risk": "Medium"}).insert()
+		def art(title):
+			return frappe.get_doc({"doctype": "Security Artifact", "research_item": item.name, "title": title, "artifact_type": "Test Case",
+				"content": "x", "problem_statement": "<p>p</p>", "classification": "CWE-1", "severity": "Low", "remediation": "<p>r</p>",
+				"false_positive_conditions": "<p>f</p>", "self_repro_steps": "<p>s</p>", "self_reproduced": 1}).insert().name
+		good, bad = art("good"), art("bad")
+		self.as_("Administrator")
+		done = dict(status="Completed", reproduction_steps="<p>steps</p>", findings="<p>found</p>", reviewer=self.peer)
+		frappe.get_doc({"doctype": "Peer Validation", "artifact": good, "decision": "Approve", "reproduction_status": "Reproduced", **done}).insert()
+		frappe.get_doc({"doctype": "Peer Validation", "artifact": bad, "decision": "Reject", "reproduction_status": "Not Reproduced", **done}).insert()
+		self.assertEqual(frappe.db.get_value("Security Artifact", good, "status"), "Peer Approved")
+		self.assertEqual(frappe.db.get_value("Security Artifact", bad, "status"), "Peer Rejected")
+		# a real-world test is now allowed for the approved one, and refused for the rejected one
+		frappe.get_doc({"doctype": "Real World Validation", "artifact": good, "application": "lab", "version_commit": "v1",
+			"environment": "docker", "status": "Planned"}).insert()
+		with self.assertRaises(frappe.ValidationError):
+			frappe.get_doc({"doctype": "Real World Validation", "artifact": bad, "application": "lab", "version_commit": "v1",
+				"environment": "docker", "status": "Planned"}).insert()
+
 	def test_scheduler_is_safe_and_idempotent(self):
 		from rapifuzz_people_ops import notifications
 

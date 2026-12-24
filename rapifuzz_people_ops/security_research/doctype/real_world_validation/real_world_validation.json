@@ -228,5 +228,6 @@
  "autoname": "format:RWV-{YY}-{#####}",
  "naming_rule": "Expression",
  "title_field": "application",
- "search_fields": "artifact,application,version_commit"
+ "search_fields": "artifact,application,version_commit",
+ "allow_import": 1
 }

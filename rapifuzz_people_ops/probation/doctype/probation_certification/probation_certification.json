@@ -246,5 +246,6 @@
  "naming_rule": "Expression",
  "is_submittable": 1,
  "title_field": "employee_name",
- "search_fields": "employee_name,certification_level"
+ "search_fields": "employee_name,certification_level",
+ "allow_import": 1
 }

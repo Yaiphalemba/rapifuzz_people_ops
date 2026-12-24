@@ -273,5 +273,6 @@
  "autoname": "format:DEC-{YY}-{#####}",
  "naming_rule": "Expression",
  "title_field": "employee_name",
- "search_fields": "employee_name,recommendation,final_decision"
+ "search_fields": "employee_name,recommendation,final_decision",
+ "allow_import": 1
 }

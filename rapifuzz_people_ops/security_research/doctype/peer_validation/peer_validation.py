@@ -41,7 +41,7 @@ class PeerValidation(Document):
 		self.bump_counts()
 
 	def on_update(self):
-		if self.status != "Completed" or self.flags.in_insert:
+		if self.status != "Completed":
 			return
 		new_status = "Peer Approved" if self.decision == "Approve" else "Peer Rejected"
 		audit.apply("Security Artifact", self.artifact, {"status": new_status}, f"Peer validation {self.name}: {self.decision}")

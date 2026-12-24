@@ -281,5 +281,6 @@
  "autoname": "format:PRV-{YY}-{#####}",
  "naming_rule": "Expression",
  "title_field": "employee_name",
- "search_fields": "employee_name,phase,reviewer"
+ "search_fields": "employee_name,phase,reviewer",
+ "allow_import": 1
 }

@@ -194,5 +194,6 @@
  "states": [],
  "track_changes": 1,
  "title_field": "rubric_name",
- "search_fields": "function,status"
+ "search_fields": "function,status",
+ "allow_import": 1
 }

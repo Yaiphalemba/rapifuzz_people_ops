@@ -409,5 +409,6 @@
  "autoname": "format:IND-{YY}-{#####}",
  "naming_rule": "Expression",
  "title_field": "employee_name",
- "search_fields": "employee,employee_name,function"
+ "search_fields": "employee,employee_name,function",
+ "allow_import": 1
 }

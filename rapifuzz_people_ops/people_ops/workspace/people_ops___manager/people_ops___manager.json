@@ -9,7 +9,7 @@
    "label": "Probation Decisions"
   }
  ],
- "content": "[{\"id\":\"AIxNKu8iS2\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>My Team</b></span>\",\"col\":12}},{\"id\":\"G8NPRVdD53\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"My Pending Assignment Reviews\",\"col\":4}},{\"id\":\"X83RZJzzzz\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"My Pending Weekly Reviews\",\"col\":4}},{\"id\":\"gEOzdmenCk\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Assessments Awaiting Evaluation\",\"col\":4}},{\"id\":\"hvMdgaKjIg\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Active Probations\",\"col\":4}},{\"id\":\"8xNbe3nNyj\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"At-Risk Probations\",\"col\":4}},{\"id\":\"07ejxZUyaw\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Probation Plans Pending Approval\",\"col\":4}},{\"id\":\"Oq9wMxEhh2\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Probation Risk Distribution\",\"col\":6}},{\"id\":\"r_TM_pE_Pr\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Probation Decisions\",\"col\":6}},{\"id\":\"FDEEtfjgVv\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Shortcuts</b></span>\",\"col\":12}},{\"id\":\"VqE1SkHbn8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Induction Plan\",\"col\":3}},{\"id\":\"8HxjSI6bWH\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Plan\",\"col\":3}},{\"id\":\"tP3fS2qHx6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Assignment Review\",\"col\":3}},{\"id\":\"kwXoIIXGvO\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Review\",\"col\":3}},{\"id\":\"oNZYW2mZp0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Assessment\",\"col\":3}},{\"id\":\"zVZomHFwUb\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Daily Work Report\",\"col\":3}},{\"id\":\"bYrEqmSM9w\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Decision\",\"col\":3}},{\"id\":\"CZ7Uw9xfog\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Reports &amp; Setup</b></span>\",\"col\":12}},{\"id\":\"oEmvnEN5N1\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}}]",
+ "content": "[{\"id\":\"AIxNKu8iS2\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>My Team</b></span>\",\"col\":12}},{\"id\":\"G8NPRVdD53\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"My Pending Assignment Reviews\",\"col\":4}},{\"id\":\"X83RZJzzzz\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"My Pending Weekly Reviews\",\"col\":4}},{\"id\":\"gEOzdmenCk\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Assessments Awaiting Evaluation\",\"col\":4}},{\"id\":\"hvMdgaKjIg\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Active Probations\",\"col\":4}},{\"id\":\"8xNbe3nNyj\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"At-Risk Probations\",\"col\":4}},{\"id\":\"07ejxZUyaw\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Probation Plans Pending Approval\",\"col\":4}},{\"id\":\"Oq9wMxEhh2\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Probation Risk Distribution\",\"col\":6}},{\"id\":\"r_TM_pE_Pr\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Probation Decisions\",\"col\":6}},{\"id\":\"FDEEtfjgVv\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Shortcuts</b></span>\",\"col\":12}},{\"id\":\"VqE1SkHbn8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Induction Plan\",\"col\":3}},{\"id\":\"8HxjSI6bWH\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Plan\",\"col\":3}},{\"id\":\"tP3fS2qHx6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Assignment Review\",\"col\":3}},{\"id\":\"kwXoIIXGvO\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Review\",\"col\":3}},{\"id\":\"oNZYW2mZp0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Assessment\",\"col\":3}},{\"id\":\"zVZomHFwUb\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Daily Work Report\",\"col\":3}},{\"id\":\"bYrEqmSM9w\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Decision\",\"col\":3}},{\"id\":\"WRU6OW81MN\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Evidence Register\",\"col\":3}},{\"id\":\"CZ7Uw9xfog\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Reports &amp; Setup</b></span>\",\"col\":12}},{\"id\":\"oEmvnEN5N1\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}}]",
  "creation": "2026-10-05 09:00:00",
  "custom_blocks": [],
  "docstatus": 0,
@@ -74,7 +74,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-10-09 10:11:38.659946",
+ "modified": "2026-12-29 12:32:18.926996",
  "modified_by": "Administrator",
  "module": "People Ops",
  "name": "People Ops - Manager",
@@ -105,7 +105,7 @@
   }
  ],
  "owner": "Administrator",
- "parent_page": "",
+ "parent_page": "People Ops - My Journey",
  "public": 1,
  "quick_lists": [],
  "restrict_to_domain": "",
@@ -120,55 +120,70 @@
    "role": "HR Manager"
   }
  ],
- "sequence_id": 39.0,
+ "sequence_id": 40.0,
  "shortcuts": [
   {
-   "color": "Blue",
+   "color": "Green",
    "doc_view": "List",
    "label": "Induction Plan",
    "link_to": "Induction Plan",
+   "stats_filter": "[]",
    "type": "DocType"
   },
   {
-   "color": "Blue",
+   "color": "Green",
    "doc_view": "List",
    "label": "Probation Plan",
    "link_to": "Probation Plan",
+   "stats_filter": "[]",
    "type": "DocType"
   },
   {
-   "color": "Orange",
+   "color": "Green",
    "doc_view": "List",
    "label": "Assignment Review",
    "link_to": "Assignment Review",
+   "stats_filter": "[]",
    "type": "DocType"
   },
   {
-   "color": "Orange",
+   "color": "Green",
    "doc_view": "List",
    "label": "Probation Review",
    "link_to": "Probation Review",
+   "stats_filter": "[]",
    "type": "DocType"
   },
   {
-   "color": "Orange",
+   "color": "Green",
    "doc_view": "List",
    "label": "Probation Assessment",
    "link_to": "Probation Assessment",
+   "stats_filter": "[]",
    "type": "DocType"
   },
   {
-   "color": "Grey",
+   "color": "Green",
    "doc_view": "List",
    "label": "Daily Work Report",
    "link_to": "Daily Work Report",
+   "stats_filter": "[]",
    "type": "DocType"
   },
   {
-   "color": "Grey",
+   "color": "Green",
    "doc_view": "List",
    "label": "Probation Decision",
    "link_to": "Probation Decision",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Evidence Register",
+   "link_to": "Evidence Register",
+   "stats_filter": "[]",
    "type": "DocType"
   }
  ],

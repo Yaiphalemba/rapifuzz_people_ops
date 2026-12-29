@@ -30,6 +30,8 @@ class ProbationPlan(Document):
 	def validate_transition(self):
 		if self.is_new() or not self.has_value_changed("workflow_state"):
 			return
+		if self.workflow_state == "Final Assessment":
+			engine.assert_review_ready(self.name)
 		if self.workflow_state == "Recommended":
 			engine.assert_final_ready(self.name)
 		if self.workflow_state == "Closed":

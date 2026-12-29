@@ -198,6 +198,17 @@ def mandatory_pending(plan_name):
 		pluck="name",
 	)
 
+def assert_review_ready(plan_name):
+	"""A probation plan can be closed only when all its work is done: every phase completed, every review completed and
+	every assessment evaluated."""
+	refresh_plan(plan_name, auto_transition=False)  # derived phase statuses must be current before we judge them
+	pending = frappe.get_all("Probation Review", filters={"probation_plan": plan_name, "status": "Pending"},
+		fields=["name", "review_type", "week_number", "phase"], order_by="due_date asc")
+	if pending:
+		label = lambda r: f"{r.name} ({'week ' + str(r.week_number) if r.week_number else (r.phase or r.review_type)})"
+		frappe.throw(_("Mandatory reviews are not yet completed: {0}").format(", ".join(label(r) for r in pending[:6]) + (" ..." if len(pending) > 6 else "")))
+	if not frappe.db.exists("Probation Review", {"probation_plan": plan_name, "status": "Completed"}):
+		frappe.throw(_("There are no completed reviews yet."))
 
 def assert_final_ready(plan_name):
 	"""Final certification / recommendation needs every mandatory assessment evaluated (BRD acceptance criterion)."""

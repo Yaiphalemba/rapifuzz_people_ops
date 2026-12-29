@@ -18,7 +18,7 @@ class InductionPlan(Document):
 		if not self.items and self.template:
 			engine.generate_items(self)
 		self.guard_active_edits()
-		if not self.is_new() and self.has_value_changed("workflow_state") and self.workflow_state == "Closed":
+		if not self.is_new() and self.has_value_changed("workflow_state") and self.workflow_state == "Completed":
 			engine.assert_can_close(self.name)
 
 	def validate_employee(self):

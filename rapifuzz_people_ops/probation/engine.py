@@ -105,11 +105,13 @@ def _phase_for_day(plan, day):
 
 
 def generate_weekly_reviews(plan_name):
-	"""One Pending Weekly review per 5 working days. Weeks that ended before today are skipped."""
+	"""One Pending Weekly review per 5 working days, plus one Phase review for every phase that has no weekly review
+	of its own (so each phase can be completed by a review). Periods that ended before today are skipped."""
 	plan = frappe.get_doc("Probation Plan", plan_name)
 	cal = get_calendar(plan.holiday_list, plan.employee)
 	start = cal.next_working_day(plan.start_date)
 	duration = cint(plan.duration_working_days)
+	reviewer = plan.manager_user or plan.hr_owner
 	created = []
 	for week, first in enumerate(range(1, duration + 1, 5), start=1):
 		last = min(first + 4, duration)
@@ -120,8 +122,22 @@ def generate_weekly_reviews(plan_name):
 			continue
 		rev = frappe.get_doc({
 			"doctype": "Probation Review", "probation_plan": plan_name, "review_type": "Weekly", "week_number": week,
-			"phase": _phase_for_day(plan, last), "reviewer": plan.manager_user or plan.hr_owner, "due_date": due,
+			"phase": _phase_for_day(plan, last), "reviewer": reviewer, "due_date": due,
 			"period_start": cal.nth_working_day(start, first), "period_end": due, "status": "Pending",
+		})
+		rev.insert(ignore_permissions=True)
+		created.append(rev.name)
+
+	for p in plan.phases:
+		if cint(p.day_from) == 1 and plan.induction_plan:
+			continue  # the induction phase is completed by the Induction Plan itself
+		if p.end_date and getdate(p.end_date) < getdate(today()):
+			continue
+		if frappe.db.exists("Probation Review", {"probation_plan": plan_name, "phase": p.phase}):
+			continue
+		rev = frappe.get_doc({
+			"doctype": "Probation Review", "probation_plan": plan_name, "review_type": "Phase", "phase": p.phase,
+			"reviewer": reviewer, "due_date": p.end_date, "period_start": p.start_date, "period_end": p.end_date, "status": "Pending",
 		})
 		rev.insert(ignore_permissions=True)
 		created.append(rev.name)
@@ -227,6 +243,42 @@ def recompute_from_snapshot(snap):
 	return blend(snap["components"], snap["weights"])
 
 
+def phase_status(phase, review_statuses, has_induction, induction_done, today_d):
+	"""A phase is Completed when its reviews are all completed (so completing the respective Probation Review updates it).
+	The induction phase follows the Induction Plan. A phase that has no review at all falls back to its dates."""
+	started = bool(phase.start_date) and getdate(phase.start_date) <= today_d
+	if cint(phase.day_from) == 1 and has_induction:
+		return "Completed" if induction_done else ("In Progress" if started else "Pending")
+	if review_statuses:
+		if all(st == "Completed" for st in review_statuses):
+			return "Completed"
+		return "In Progress" if (started or any(st == "Completed" for st in review_statuses)) else "Pending"
+	if phase.end_date and getdate(phase.end_date) < today_d:
+		return "Completed"
+	return "In Progress" if started else "Pending"
+
+
+def assert_can_close(plan_name):
+	"""A probation plan can be closed only when all its work is done: every phase completed, every review completed and
+	every assessment evaluated."""
+	refresh_plan(plan_name, auto_transition=False)  # derived phase statuses must be current before we judge them
+	plan = frappe.get_doc("Probation Plan", plan_name)
+	problems = []
+	open_phases = [p.phase for p in plan.phases if p.status != "Completed"]
+	if open_phases:
+		problems.append(_("Phases not completed: {0}").format(", ".join(open_phases)))
+	pending = frappe.get_all("Probation Review", filters={"probation_plan": plan_name, "status": "Pending"},
+		fields=["name", "review_type", "week_number", "phase"], order_by="due_date asc")
+	if pending:
+		label = lambda r: f"{r.name} ({'week ' + str(r.week_number) if r.week_number else (r.phase or r.review_type)})"
+		problems.append(_("{0} review(s) still pending: {1}").format(len(pending), ", ".join(label(r) for r in pending[:6]) + (" ..." if len(pending) > 6 else "")))
+	open_asm = frappe.get_all("Probation Assessment", filters={"probation_plan": plan_name, "status": ["!=", "Evaluated"]}, pluck="assessment_title")
+	if open_asm:
+		problems.append(_("Assessments not evaluated: {0}").format(", ".join(open_asm)))
+	if problems:
+		frappe.throw("<br>".join(problems), title=_("Probation plan is not complete"))
+
+
 def refresh_plan(plan_name, auto_transition=True):
 	plan = frappe.get_doc("Probation Plan", plan_name)
 	data = compute_scores(plan_name)
@@ -235,24 +287,20 @@ def refresh_plan(plan_name, auto_transition=True):
 	duration = cint(plan.duration_working_days) or 1
 	ind_done = bool(plan.induction_plan) and frappe.db.get_value("Induction Plan", plan.induction_plan, "workflow_state") in ("Completed", "Closed")
 
-	by_phase = {}
-	for r in frappe.get_all("Probation Review", filters={"probation_plan": plan_name, "status": "Completed"}, fields=["phase", "score"]):
-		by_phase.setdefault(r.phase, []).append(flt(r.score))
-	current = None
+	by_phase, review_states = {}, {}
+	for r in frappe.get_all("Probation Review", filters={"probation_plan": plan_name}, fields=["phase", "score", "status"]):
+		review_states.setdefault(r.phase, []).append(r.status)
+		if r.status == "Completed":
+			by_phase.setdefault(r.phase, []).append(flt(r.score))
+	t = getdate(today())
+	statuses = {}
 	for p in plan.phases:
-		if p.end_date and getdate(p.end_date) < getdate(today()):
-			st = "Completed"
-		elif p.start_date and getdate(p.start_date) <= getdate(today()):
-			st = "In Progress"
-		else:
-			st = "Pending"
-		if cint(p.day_from) == 1 and ind_done:
-			st = "Completed"
-		if st == "In Progress":
-			current = p.phase
+		statuses[p.name] = phase_status(p, review_states.get(p.phase, []), bool(plan.induction_plan), ind_done, t)
 		frappe.db.set_value("Probation Phase", p.name,
-			{"status": st, "score": mean(by_phase.get(p.phase, [])) or 0, "review_count": len(by_phase.get(p.phase, []))},
+			{"status": statuses[p.name], "score": mean(by_phase.get(p.phase, [])) or 0, "review_count": len(by_phase.get(p.phase, []))},
 			update_modified=False)
+	current = next((p.phase for p in plan.phases if p.start_date and p.end_date and getdate(p.start_date) <= t <= getdate(p.end_date)), None) \
+		or next((p.phase for p in plan.phases if statuses[p.name] != "Completed"), None)
 
 	risk_inputs = [v for v in (data["latest_review_score"], data["overall"]) if v is not None]
 	risk = risk_for(min(risk_inputs) if risk_inputs else None, data["at_risk_below"])

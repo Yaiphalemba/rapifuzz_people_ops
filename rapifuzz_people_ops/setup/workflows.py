@@ -21,9 +21,6 @@ WORKFLOWS = {
 			("Approved", "Activate", "Active", [HR]),
 			("Active", "Complete", "Completed", [HR]),
 			("Completed", "Close", "Closed", [HR]),
-			("Draft", "Cancel Plan", "Closed", [HR]),
-			("Approved", "Cancel Plan", "Closed", [HR]),
-			("Active", "Close Early", "Closed", [HR]),
 		],
 	},
 	"Probation Plan": {
@@ -39,7 +36,6 @@ WORKFLOWS = {
 			("Final Assessment", "Recommend", "Recommended", [MG, FH, HR]),
 			("Recommended", "Record Decision", "Decision Approved", [HR, LD]),
 			("Decision Approved", "Close", "Closed", [HR]),
-			("Draft", "Cancel Plan", "Closed", [HR]),
 		],
 	},
 	"Probation Decision": {

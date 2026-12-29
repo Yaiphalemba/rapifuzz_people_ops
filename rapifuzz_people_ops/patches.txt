@@ -1,0 +1,4 @@
+[pre_model_sync]
+[post_model_sync]
+rapifuzz_people_ops.patches.v1_0.remove_early_close_transitions
+rapifuzz_people_ops.patches.v1_0.register_existing_evidence

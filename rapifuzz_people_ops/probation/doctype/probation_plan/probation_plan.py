@@ -32,6 +32,8 @@ class ProbationPlan(Document):
 			return
 		if self.workflow_state == "Recommended":
 			engine.assert_final_ready(self.name)
+		if self.workflow_state == "Closed":
+			engine.assert_can_close(self.name)
 		if self.workflow_state == "Decision Approved":
 			fd = frappe.db.get_value("Probation Decision", self.decision, "final_decision") if self.decision else None
 			if not fd:

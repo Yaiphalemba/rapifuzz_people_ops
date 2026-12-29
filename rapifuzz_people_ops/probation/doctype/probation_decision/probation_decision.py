@@ -21,6 +21,8 @@ class ProbationDecision(Document):
 				self.recommended_by = frappe.session.user
 				if self.recommendation in ("Extend Probation", "Improvement Plan") and not cint(self.extension_days):
 					frappe.throw(_("Enter the number of working days for the extension / improvement plan."))
+			elif st == "Processed":
+				engine.assert_can_close(self.probation_plan)  # processing closes the plan, so all of its work must be done
 			elif st == "Approved":
 				self.final_decision = self.recommendation
 				self.decision_maker = frappe.session.user

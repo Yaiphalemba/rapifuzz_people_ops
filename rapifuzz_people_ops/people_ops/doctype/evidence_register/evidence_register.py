@@ -16,11 +16,17 @@ class EvidenceRegister(Document):
 			frappe.throw(_("Attach a file or enter a link."))
 		block_secrets(self.description, self.link)
 		if self.is_new():
-			self.submitted_by, self.submitted_on = frappe.session.user, now_datetime()
-			ref = frappe.db.get_value(self.reference_doctype, self.reference_name,
-				[f for f in ("employee", "employee_user", "manager_user") if frappe.get_meta(self.reference_doctype).has_field(f)], as_dict=True) or {}
+			# the uploader is recorded as the submitter; only trusted server code (auto-registration / back-fill) may preset it
+			if not (self.flags.preset_submitter and self.submitted_by):
+				self.submitted_by = frappe.session.user
+			self.submitted_on = self.submitted_on if (self.flags.preset_submitter and self.submitted_on) else now_datetime()
+			meta = frappe.get_meta(self.reference_doctype)
+			wanted = [f for f in ("employee", "employee_user", "manager_user", "researcher_user") if meta.has_field(f)]
+			ref = frappe.db.get_value(self.reference_doctype, self.reference_name, wanted, as_dict=True) or {}
+			if ref.get("researcher_user") and not self.employee_user:
+				self.employee_user = ref.pop("researcher_user")
 			for k, v in ref.items():
-				if not self.get(k):
+				if k != "researcher_user" and not self.get(k):
 					self.set(k, v)
 			# anything about security research is restricted by default
 			if self.reference_doctype in ("Security Research Item", "Security Artifact", "Peer Validation", "Real World Validation"):

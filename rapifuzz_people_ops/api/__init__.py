@@ -73,3 +73,15 @@ def get_kpis():
 	from rapifuzz_people_ops.dashboards import get_kpis as _k
 
 	return _k()
+
+
+@frappe.whitelist()
+def get_employee_plans(employee):
+	"""The Induction / Probation plans the current user is allowed to see for an employee (used by the Employee form buttons)."""
+	fields = ["name", "workflow_state"]
+	return {
+		"induction": frappe.get_list("Induction Plan", filters={"employee": employee}, fields=fields + ["probation_plan"],
+			order_by="creation desc", limit_page_length=0),
+		"probation": frappe.get_list("Probation Plan", filters={"employee": employee}, fields=fields + ["plan_kind"],
+			order_by="creation desc", limit_page_length=0),
+	}

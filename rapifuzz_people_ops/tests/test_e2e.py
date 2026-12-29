@@ -130,6 +130,20 @@ class TestEndToEnd(FrappeTestCase):
 		self.assertTrue(frappe.has_permission("Induction Plan", "read", plan_name, user=self.mgr))
 		self.assertTrue(frappe.has_permission("Induction Plan", "read", plan_name, user=self.lead))
 
+		# ---------- Employee form: the buttons are driven by the plans the user may see
+		self.as_(self.hr)
+		mine = api.get_employee_plans(self.emp)
+		self.assertEqual([p.name for p in mine["induction"]], [plan_name])
+		self.assertEqual(mine["probation"], [])
+		self.as_(self.other_u)
+		self.assertEqual(api.get_employee_plans(self.emp), {"induction": [], "probation": []})
+		self.as_("Administrator")
+
+		# ---------- workflows no longer offer a way to close a plan early
+		for wf_name in ("Induction Plan Workflow", "Probation Plan Workflow"):
+			actions = {t.action for t in frappe.get_doc("Workflow", wf_name).transitions}
+			self.assertFalse(actions & {"Cancel Plan", "Close Early"}, f"{wf_name} still has an early-close action")
+
 		# ---------- secrets are blocked
 		self.as_(self.emp_u)
 		row0 = frappe.get_doc("Induction Plan", plan_name).items[0].name
@@ -205,6 +219,13 @@ class TestEndToEnd(FrappeTestCase):
 		self.assertEqual(frappe.get_doc("Induction Plan", plan_name).items[0].status, "Approved")
 		self.assertEqual(frappe.get_doc("Induction Plan", plan_name).items[0].score, 90)
 
+		# ---------- a plan with open tasks cannot be closed
+		from rapifuzz_people_ops.induction import engine as ie
+
+		with self.assertRaises(frappe.ValidationError) as ctx:
+			ie.assert_can_close(plan_name)
+		self.assertIn("9 of 10 task(s) are still open", str(ctx.exception))
+
 		# ---------- finish the other 9 tasks -> induction completes -> probation plan auto-created
 		for idx, row in enumerate(rows[1:], start=1):
 			role_user = frappe.get_doc("Induction Plan", plan_name).items[idx].reviewer
@@ -215,6 +236,8 @@ class TestEndToEnd(FrappeTestCase):
 		self.assertEqual(plan.completion_percent, 100)
 		self.assertEqual(plan.certification_level, "Level 1 - Induction Complete")
 		self.assertTrue(plan.probation_plan, "probation plan should be auto-created")
+		ie.assert_can_close(plan_name)  # all ten tasks are approved now
+		self.assertEqual(self.wf("Induction Plan", plan_name, "Close", self.hr), "Closed")
 
 		# ---------- probation
 		prb_name = plan.probation_plan
@@ -227,9 +250,16 @@ class TestEndToEnd(FrappeTestCase):
 		self.assertEqual(getdate(prb.final_assessment_start), cal.nth_working_day(prb.start_date, 51))
 		self.assertEqual(self.wf("Probation Plan", prb_name, "Approve", self.hr), "Approved")
 		self.assertEqual(self.wf("Probation Plan", prb_name, "Activate", self.hr), "Active")
-		reviews = frappe.get_all("Probation Review", filters={"probation_plan": prb_name}, fields=["name", "week_number", "reviewer", "status"], order_by="week_number")
+		reviews = frappe.get_all("Probation Review", filters={"probation_plan": prb_name, "review_type": "Weekly"},
+			fields=["name", "week_number", "reviewer", "status", "phase"], order_by="week_number")
 		self.assertEqual(len(reviews), 11)  # 55 days / 5
-		self.assertTrue(all(r.reviewer == self.mgr for r in reviews))
+		phase_reviews = frappe.get_all("Probation Review", filters={"probation_plan": prb_name, "review_type": "Phase"}, fields=["name", "phase", "reviewer"])
+		# the 3-day Final Assessment phase ends between two weekly blocks, so it gets a review of its own
+		self.assertEqual([r.phase for r in phase_reviews], ["Final Assessment / Review"])
+		self.assertTrue(all(r.reviewer == self.mgr for r in reviews + phase_reviews))
+		phase_status = lambda name: frappe.db.get_value("Probation Phase", {"parent": prb_name, "phase": name}, "status")
+		self.assertEqual(phase_status("Existing Product Architecture"), "Pending")
+		self.assertEqual(phase_status("Generic Coding Assignments"), "Pending")
 
 		# a weak week flags the employee at risk automatically
 		self.as_(self.mgr)
@@ -250,6 +280,21 @@ class TestEndToEnd(FrappeTestCase):
 			d.feedback, d.status = "<p>Solid week</p>", "Completed"
 			d.save()
 			self.as_("Administrator")
+		# week 3 is the only review of the 'Existing Product Architecture' phase, so completing it completes the phase
+		self.assertEqual(phase_status("Existing Product Architecture"), "Completed")
+		self.assertEqual(phase_status("Induction"), "Completed")  # follows the (completed) induction plan
+		# 'Generic Coding Assignments' has two weekly reviews (weeks 4 and 5): half done = In Progress, both done = Completed
+		self.assertEqual(phase_status("Generic Coding Assignments"), "Pending")
+		for wk, expected in ((4, "In Progress"), (5, "Completed")):
+			self.as_(self.mgr)
+			d = frappe.get_doc("Probation Review", next(r.name for r in reviews if r.week_number == wk))
+			for r in d.scores:
+				r.score = 8
+			d.feedback, d.status = "<p>Good</p>", "Completed"
+			d.save()
+			self.as_("Administrator")
+			self.assertEqual(phase_status("Generic Coding Assignments"), expected, f"after week {wk}")
+		self.assertEqual(frappe.db.get_value("Probation Plan", prb_name, "current_phase") is not None, True)
 
 		# cannot recommend before the mandatory assessments exist/are evaluated
 		self.as_(self.mgr)
@@ -329,6 +374,22 @@ class TestEndToEnd(FrappeTestCase):
 			apply_workflow(frappe.get_doc("Probation Decision", dec), "Approve")
 		self.assertEqual(self.wf("Probation Decision", dec, "Approve", self.lead), "Approved")
 		self.assertEqual(frappe.db.get_value("Probation Plan", prb_name, "workflow_state"), "Decision Approved")
+		# the plan cannot be closed while reviews are pending (weeks 6-11 and the final-assessment phase review)
+		self.as_(self.hr)
+		with self.assertRaises(frappe.ValidationError) as ctx:
+			apply_workflow(frappe.get_doc("Probation Decision", dec), "Process")
+		self.assertIn("review(s) still pending", str(ctx.exception))
+		self.as_("Administrator")
+		self.assertEqual(frappe.db.get_value("Probation Decision", dec, "workflow_state"), "Approved")
+		for name in frappe.get_all("Probation Review", filters={"probation_plan": prb_name, "status": "Pending"}, pluck="name"):
+			self.as_(self.mgr)
+			d = frappe.get_doc("Probation Review", name)
+			for r in d.scores:
+				r.score = 8
+			d.feedback, d.status = "<p>Done</p>", "Completed"
+			d.save()
+			self.as_("Administrator")
+		self.assertEqual(frappe.db.count("Probation Phase", {"parent": prb_name, "status": ["!=", "Completed"]}), 0)
 		self.assertEqual(self.wf("Probation Decision", dec, "Process", self.hr), "Processed")
 		cert = frappe.db.get_value("Probation Certification", {"probation_plan": prb_name}, ["name", "docstatus", "certification_level", "final_score"], as_dict=True)
 		self.assertEqual(cert.docstatus, 1)
@@ -451,6 +512,70 @@ class TestEndToEnd(FrappeTestCase):
 		self.as_("Administrator")
 		self.assertEqual(frappe.db.get_value("Security Research Item", item.name, "workflow_state"), "Integrated/Published")
 		self.assertEqual(frappe.db.get_value("Security Artifact", art.name, "status"), "Validated")
+
+	def test_evidence_register_is_filled_from_attach_fields_and_attachments(self):
+		def make_file(name, attached_to=None, field=None):
+			f = frappe.get_doc({"doctype": "File", "file_name": name, "content": f"content of {name}".encode(), "is_private": 1,
+				"attached_to_doctype": attached_to[0] if attached_to else None, "attached_to_name": attached_to[1] if attached_to else None,
+				"attached_to_field": field})
+			f.insert(ignore_permissions=True)
+			return f
+
+		self.as_(self.emp_u)
+		item = frappe.get_doc({"doctype": "Security Research Item", "topic": "Evidence check", "researcher": self.emp,
+			"product_area": "FLOM", "risk": "Medium"}).insert()
+		repro = make_file("repro_proof.png")
+		art = frappe.get_doc({"doctype": "Security Artifact", "research_item": item.name, "title": "Evidence art", "artifact_type": "Test Case",
+			"content": "x", "problem_statement": "<p>p</p>", "classification": "CWE-1", "severity": "Low", "remediation": "<p>r</p>",
+			"false_positive_conditions": "<p>f</p>", "self_repro_steps": "<p>s</p>", "self_reproduced": 1,
+			"self_repro_evidence": repro.file_url}).insert()
+		self.as_("Administrator")
+
+		def evidence(dt, name):
+			return frappe.get_all("Evidence Register", filters={"reference_doctype": dt, "reference_name": name},
+				fields=["name", "file", "evidence_type", "is_restricted", "checksum", "submitted_by"])
+
+		ev = evidence("Security Artifact", art.name)
+		self.assertEqual(len(ev), 1)
+		self.assertEqual((ev[0].file, ev[0].evidence_type, ev[0].is_restricted, ev[0].submitted_by), (repro.file_url, "Security Evidence", 1, self.emp_u))
+		self.assertEqual(len(ev[0].checksum or ""), 64)  # SHA-256 of the real file
+
+		# saving again never duplicates the entry
+		frappe.get_doc("Security Artifact", art.name).save()
+		self.assertEqual(len(evidence("Security Artifact", art.name)), 1)
+
+		# an ordinary sidebar attachment on the same document is evidence too (and restricted)
+		make_file("lab_notes.txt", ("Security Artifact", art.name))
+		self.assertEqual(sorted(e.evidence_type for e in evidence("Security Artifact", art.name)), ["Document", "Security Evidence"])
+
+		# peer validation: the Evidence field
+		pv = frappe.get_doc({"doctype": "Peer Validation", "artifact": art.name, "reviewer": self.peer}).insert()
+		self.as_(self.peer)
+		proof = make_file("peer_run.png")
+		pv = frappe.get_doc("Peer Validation", pv.name)
+		pv.evidence = proof.file_url
+		pv.save()
+		self.as_("Administrator")
+		pev = evidence("Peer Validation", pv.name)
+		self.assertEqual([(e.file, e.evidence_type, e.submitted_by) for e in pev], [(proof.file_url, "Security Evidence", self.peer)])
+
+		# real-world validation: the Screenshot and Additional Evidence fields
+		frappe.db.set_value("Security Artifact", art.name, "status", "Peer Approved")
+		shot, extra = make_file("screen.png"), make_file("trace.har")
+		rw = frappe.get_doc({"doctype": "Real World Validation", "artifact": art.name, "application": "lab", "version_commit": "v1",
+			"environment": "docker", "status": "Planned", "screenshot": shot.file_url, "evidence_file": extra.file_url}).insert()
+		self.assertEqual(sorted((e.file, e.evidence_type) for e in evidence("Real World Validation", rw.name)),
+			sorted([(shot.file_url, "Screenshot"), (extra.file_url, "Security Evidence")]))
+
+		# assessment attachments are evidence for the employee, visible to them and their manager (not restricted)
+		from rapifuzz_people_ops.utils import evidence as ev_util
+
+		plan_name = frappe.db.get_value("Probation Plan", {"employee": self.emp})
+		self.assertTrue(ev_util.ATTACHMENT_DOCTYPES and "Probation Assessment" in ev_util.ATTACHMENT_DOCTYPES)
+		# back-fill is idempotent: nothing new is created for evidence that is already registered
+		before = frappe.db.count("Evidence Register")
+		ev_util.backfill()
+		self.assertEqual(frappe.db.count("Evidence Register"), before)
 
 	def test_completed_peer_validation_created_directly_updates_the_artifact(self):
 		"""Bulk import can create already-completed validations; the artifact status must follow (approve / reject)."""

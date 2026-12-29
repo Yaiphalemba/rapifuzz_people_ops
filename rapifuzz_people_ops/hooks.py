@@ -2,7 +2,7 @@ app_name = "rapifuzz_people_ops"
 app_title = "RAPIFUZZ People Ops"
 app_publisher = "RAPIFUZZ"
 app_description = "Employee Induction & Probation Management for ERPNext / Frappe"
-app_email = "mangshatabams@rapifuzz.com"
+app_email = "hr@rapifuzz.in"
 app_license = "MIT"
 required_apps = ["erpnext"]
 
@@ -15,8 +15,13 @@ after_migrate = "rapifuzz_people_ops.setup.install.after_migrate"
 doctype_js = {"Employee": "public/js/employee.js"}
 override_doctype_dashboards = {"Employee": "rapifuzz_people_ops.setup.dashboards.employee_dashboard"}
 
+_evidence_sync = "rapifuzz_people_ops.utils.evidence.sync_doc_evidence"
 doc_events = {
 	"Employee": {"after_insert": "rapifuzz_people_ops.setup.install.on_employee_insert"},
+	"File": {"after_insert": "rapifuzz_people_ops.utils.evidence.on_file_insert"},
+	"Security Artifact": {"on_update": _evidence_sync},
+	"Peer Validation": {"on_update": _evidence_sync},
+	"Real World Validation": {"on_update": _evidence_sync},
 }
 
 scheduler_events = {

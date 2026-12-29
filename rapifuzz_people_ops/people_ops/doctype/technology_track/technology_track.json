@@ -48,7 +48,8 @@
    "write": 1,
    "delete": 1,
    "export": 1,
-   "report": 1
+   "report": 1,
+   "import": 1
   },
   {
    "role": "HR Manager",
@@ -56,7 +57,8 @@
    "create": 1,
    "read": 1,
    "write": 1,
-   "report": 1
+   "report": 1,
+   "import": 1
   },
   {
    "role": "People Ops Functional Head",
@@ -64,7 +66,8 @@
    "create": 1,
    "read": 1,
    "write": 1,
-   "report": 1
+   "report": 1,
+   "import": 1
   },
   {
    "role": "People Ops Manager",

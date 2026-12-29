@@ -216,7 +216,8 @@
    "delete": 1,
    "export": 1,
    "report": 1,
-   "share": 1
+   "share": 1,
+   "import": 1
   },
   {
    "role": "HR Manager",
@@ -225,7 +226,8 @@
    "read": 1,
    "write": 1,
    "report": 1,
-   "export": 1
+   "export": 1,
+   "import": 1
   },
   {
    "role": "People Ops Functional Head",
@@ -234,7 +236,8 @@
    "read": 1,
    "write": 1,
    "report": 1,
-   "export": 1
+   "export": 1,
+   "import": 1
   },
   {
    "role": "People Ops Manager",

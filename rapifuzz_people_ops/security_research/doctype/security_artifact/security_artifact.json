@@ -214,7 +214,8 @@
    "export": 1,
    "report": 1,
    "print": 1,
-   "share": 1
+   "share": 1,
+   "import": 1
   },
   {
    "role": "People Ops Security Reviewer",
@@ -223,7 +224,8 @@
    "read": 1,
    "write": 1,
    "report": 1,
-   "print": 1
+   "print": 1,
+   "import": 1
   },
   {
    "role": "People Ops Functional Head",

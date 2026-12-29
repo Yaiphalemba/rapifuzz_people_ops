@@ -94,7 +94,7 @@ def process_probation_plan(name):
 			fields=["name", "due_date", "reviewer", "reminder_sent_on", "week_number"]):
 		if r.due_date and getdate(r.due_date) <= t and not r.reminder_sent_on:
 			rev = frappe.get_doc("Probation Review", r.name)
-			notify([r.reviewer], _("Probation review due: {0} (week {1})").format(plan.employee_name, r.week_number), "", rev)
+			notify([r.reviewer], _("Probation review due: {0} ({1})").format(plan.employee_name, _("week {0}").format(r.week_number) if r.week_number else _("phase review")), "", rev)
 			frappe.db.set_value("Probation Review", r.name, "reminder_sent_on", t, update_modified=False)
 
 	# approaching / reached final assessment

@@ -142,6 +142,13 @@ leadership and an unrelated employee: plan generation, secret blocking, rework a
 completion, automatic probation plan, at-risk flagging, defect challenges, gates, reproducible scoring, decision, certificate, every report,
 and the full security pipeline. (The e2e test needs a site with an ERPNext Company; it uses the first one it finds.)
 
+## What's new in 1.0.4
+
+* **Plans close only when the work is done.** An Induction Plan can be closed only when *every* task is Approved. A Probation Plan can be closed (or its decision processed) only when every phase is Completed, every review is completed and every assessment is evaluated. The *Cancel Plan* and *Close Early* shortcuts were removed from the workflows (an upgrade patch removes them from existing sites).
+* **Phase status follows reviews.** A phase becomes *Completed* when all of its Probation Reviews are completed. Phases that no weekly review ends in (for example a 3-day final assessment) now get their own *Phase* review. After upgrading, open each active Probation Plan and click **Actions -> Generate Weekly Reviews** once to create these.
+* **Evidence Register is filled automatically** from the Attach fields (*Evidence* on Peer Validation, *Screenshot* and *Additional Evidence* on Real World Validation, *Evidence* on Security Artifact) and from attachments on research items, artifacts, validations and assessments. Existing files are back-filled by an upgrade patch. Nothing is registered twice.
+* **Employee form:** *Create Induction Plan* becomes *View Induction Plan* (and *View Probation Plan*) once a plan exists.
+
 ## Design notes
 
 * Submission and Assessment statuses are enforced in code rather than Frappe Workflow, because the system cascades them (a review outcome moves the

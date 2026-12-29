@@ -84,6 +84,23 @@ def generate_items(plan):
 	plan.template_version = tpl.version
 
 
+def assert_can_close(plan_name):
+	"""A plan may be closed only when every task in it is approved (checked against the database, not a stale form)."""
+	rows = frappe.get_all(
+		"Induction Plan Item", filters={"parent": plan_name, "parenttype": "Induction Plan"},
+		fields=["day_number", "task", "status"], order_by="day_number asc, idx asc",
+	)
+	open_items = [r for r in rows if r.status != "Approved"]
+	if open_items:
+		listed = "; ".join(f"Day {r.day_number} {r.task} ({r.status})" for r in open_items[:8])
+		more = f" and {len(open_items) - 8} more" if len(open_items) > 8 else ""
+		frappe.throw(
+			_("The induction plan cannot be closed until every task is approved. {0} of {1} task(s) are still open: {2}{3}.").format(
+				len(open_items), len(rows), listed, more),
+			title=_("Induction not complete"),
+		)
+
+
 # ----------------------------------------------------------------------------- state cascade
 def set_item(plan_name, row_name, values, reason):
 	audit.apply("Induction Plan Item", row_name, values, reason, parent=("Induction Plan", plan_name))

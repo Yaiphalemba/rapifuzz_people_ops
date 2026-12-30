@@ -53,9 +53,12 @@ def before_migrate():
 def after_migrate():
 	ensure_roles()
 	ensure_custom_fields()
+	from rapifuzz_people_ops.setup.seed_data import seed_all
 	from rapifuzz_people_ops.setup.workflows import ensure_workflows
 
-	ensure_workflows()  # creates only what is missing; never overwrites site customisations
+	seed_all()
+	ensure_workflows()
+	frappe.db.commit()
 
 
 def before_uninstall():
